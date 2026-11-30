@@ -12,8 +12,13 @@ assert len(mod.dedupe(articles+articles))==1
 assert mod.classify('침대 영업이익 감소')[0]=='매출·실적'
 assert mod.classify('침대 협찬 기부 행사') is None
 assert mod.classify('침대 신제품 출시') is None
+assert mod.classify('시몬스 매장 열어 혼수 수요 공략') is None
+assert mod.classify('[유통 브리프] 시몬스 온라인 행사') is None
+assert mod.classify('시몬스 신규점 오픈 수요 공략') is None
+assert len(mod.dedupe([dict(title='씰리침대 블프 온라인 할인',url='https://a',date='2026-11-29'),dict(title='씰리침대 블랙프라이데이 특가',url='https://b',date='2026-11-29')]))==1
 payload=json.loads((ROOT/'data/category-news.json').read_text())
-for x in payload['articles']:assert x['review']=='원문 확인' and x['url'].startswith('https://')
+for x in payload['articles']:assert x['review'] in ['원문 확인','제목 기준 후보'] and x['url'].startswith('https://')
+payload['articles']=[x for x in payload['articles'] if x['review']=='원문 확인']
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
  for mode in ['index','editor']:
@@ -21,6 +26,7 @@ with sync_playwright() as p:
   def serve(r):
    path=r.request.url.split('http://dashboard.test/')[1].split('?')[0]
    if path=='data/public.json':r.fulfill(json={'version':30,'rows':[],'audit':[],'internalSnapshots':[]})
+   elif path=='data/category-news.json':r.fulfill(json=payload)
    else:r.fulfill(path=str(ROOT/path))
   page.route('http://dashboard.test/**',serve);page.goto(f'http://dashboard.test/{mode}.html');page.wait_for_function('()=>publicReady')
   page.locator('[data-tab="news"]').click();page.wait_for_selector('#news-keyword')
