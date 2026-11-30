@@ -143,3 +143,11 @@ KPI 거래액·증감률·판매수량·가중 평균단가, 양년 비교 막�
 `.github/workflows/category-news.yml`은 매일 한국 시간 07:17 및 수동 실행으로 수집한 뒤 기사 JSON만 커밋하고 GitHub Pages 빌드를 요청합니다. GitHub Actions 예약은 지연될 수 있습니다. 저장소 Actions의 'Update category news'에서 실행 결과를 확인하세요. 초기에는 원문을 확인한 기사 2건이 포함됩니다. 최신 검색을 직접 확인하는 Google 뉴스 검색 링크도 제공합니다.
 
 검증: `python tests/test_news.py` — 관련성·날짜·중복 선별, 조회/편집 화면의 빈 매출 자료에서 조회, 필터·새로고침·탭 전환·CSV. 실행: `python scripts/collect_news.py`.
+
+## 에누리 빈 제조사 보완
+
+에누리 제조사(J열)가 비어 있으면, 전체 에누리 자료에서 원본 J열에 실제로 입력된 제조사명 사전을 만들고 쇼핑몰 상품명(G열)에서 단어 경계가 일치하는 제조사 하나를 찾을 때만 분석용 제조사로 적용합니다. 이미 채워진 J열은 유지하며 다나와 제조사는 사전으로 쓰지 않습니다. 여러 제조사가 매칭되면 미확인으로 유지합니다. 보완 제조사는 다시 사전에 넣지 않습니다.
+
+원본 J열은 `manufacturerOriginal`, G열은 `merchantName`, 보완 근거는 `manufacturerBasis`로 보존합니다. 공개 JSON 로드·백업 복원·초안 복원·누적 업로드에 동일한 규칙을 적용하며, 데이터 검증 탭에서 보완 결과를 확인할 수 있습니다. 기존 공개 JSON에 G열이 별도 보존되지 않은 행은 일반 상품명으로 추측하지 않습니다. 기존 자료의 제조사까지 보완하려면 원본 에누리 XLS/XLSX를 다시 업로드하세요. 매출·수량·행 수는 바뀌지 않습니다.
+
+검증: `node tests/test_manufacturer.js`, `python tests/test_manufacturer_browser.py` — 원본 J 우선, G만 사용, 복수·부분 일치 방지, 보완 제조사 사전 제외, 조회/편집 화면·브랜드 집계·검증 근거·XLS 파싱·누적 업로드.

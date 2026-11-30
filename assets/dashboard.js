@@ -27,12 +27,13 @@ function clean(r){
  x.productKey=JSON.stringify([x.channel,pid?'catalog':x.sid?'merchant':'name',pid|| (x.sid?x.mall+'|'+x.sid:x.brand+'|'+x.name)]);
  x.matchType=pid?'상품코드':x.sid?'쇼핑몰 상품코드':'상품명';return x;
 }
-let data=BUILTIN.map(clean),audit=AUDIT.slice(),tab='overview',charts=[],exportRows=[],exportHeaders=[],lastContext=null;
+function cleanSalesRows(rows){return _fillEnuriManufacturers(rows).map(clean);}
+let data=cleanSalesRows(BUILTIN),audit=AUDIT.slice(),tab='overview',charts=[],exportRows=[],exportHeaders=[],lastContext=null;
 const INTERNAL_KEYS=['major','mid','sub','det'];
 let internalSnapshots=[];
 const STORE='furniture_sales_v30_user_data';
 let restoreError='';
-if(IS_EDITOR){try{const saved=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(saved?.payload){const payload=checkPublicPayload(saved.payload);data=payload.rows.map(clean);audit=payload.audit;internalSnapshots=payload.internalSnapshots;draftDirty=!!saved.dirty;}}catch(e){restoreError='이 브라우저의 편집 초안을 복원하지 못했습니다. JSON 백업을 불러와 주세요.';}}
+if(IS_EDITOR){try{const saved=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(saved?.payload){const payload=checkPublicPayload(saved.payload);data=cleanSalesRows(payload.rows);audit=payload.audit;internalSnapshots=payload.internalSnapshots;draftDirty=!!saved.dirty;}}catch(e){restoreError='이 브라우저의 편집 초안을 복원하지 못했습니다. JSON 백업을 불러와 주세요.';}}
 function validateRows(rows){if(!Array.isArray(rows)||rows.length>200000)throw Error('데이터 행 수를 확인해 주세요.');for(const r of rows)if(!['danawa','enuri'].includes(r.channel)||!goodDate(normalizedDate(r.date))||!Number.isFinite(r.rev)||!Number.isFinite(r.qty)||r.qty<0&&r.rev>0)throw Error('채널·날짜·매출·수량이 올바르지 않은 행이 있습니다.');}
 function saveData(){if(!IS_EDITOR){$('error').textContent='공개 자료는 GitHub 저장소 소유자만 변경할 수 있습니다.';return false;}draftDirty=true;try{localStorage.setItem(DRAFT_KEY,JSON.stringify({dirty:true,payload:currentPayload()}));updatePublicStatus('이 브라우저의 편집 초안입니다. 아직 공개 자료에 반영되지 않았습니다.');return true;}catch(e){$('error').textContent='초안 저장 공간이 부족합니다. 공개 자료용 JSON을 내려받아 보관하세요.';return false;}}
 function selectedSubcategory(){const value=$('subcategory').value;return value==='all'?null:JSON.parse(value);}
@@ -212,7 +213,7 @@ function quality(c){
  const unclassified=inScope.filter(r=>r.mid==='기타'||r.mid==='미분류'||r.sub==='기타'||r.sub==='미분류'||r.channel==='enuri'&&!r.categoryKnown);
  const cm=commonRange();
  $('view').innerHTML=panel('데이터 검증 결과',`<div class="notice">ファイル名ではなく実際の販売日で比較します。</div>`.replace('ファイル名ではなく実際の販売日で比較します。','파일명이 아닌 실제 판매일을 기준으로 비교합니다. 거래가 없는 날과 자료가 누락된 날은 이 파일만으로 구별할 수 없습니다.')+`<div class="cards">${kpi('선택 기간 원본 행',won(inScope.length)+'행','거래 건수·주문 건수와 다름')}${kpi('상품코드 미확인',won(unknown.length)+'행','쇼핑몰 상품코드·상품명으로 보완')}${kpi('미래 등록일',won(future.length)+'행','신상품 집계에서 별도 분리')}${kpi('미분류 행',won(unclassified.length)+'행','합계에서 제외하지 않음')}</div>${cm.missing.length?`<div class="notice warn">자료가 없는 조합: ${esc(cm.missing.join(', '))}</div>`:''}`+table(['파일','실제 시작일','실제 종료일','전체 행','선택 행','전체 매출','선택 매출','기간 밖 매출','음수 매출 행','수량 0 행'],files.map(f=>[esc(f.name),f.start,f.end,won(f.rows),won(f.used),won(f.rev),won(f.selected),won(f.excluded),won(f.negative),won(f.zero)])))+
- categoryAudit(c)+panel('해석 기준',`<ul><li>선택 기간 밖의 매출은 비교에서 제외하며 위 표에 금액을 표시합니다.</li><li>음수·0원 매출은 삭제하지 않습니다. 반품 여부는 원본 행의 의미를 확인해야 합니다.</li><li>월 전체 실적이 아닌 선택 일수의 누적 실적입니다. 동일 요일 비교는 같은 요일의 시작일과 같은 일수를 맞추며, 명절·공휴일 차이는 보정하지 않습니다.</li><li>다나와 판매액과 에누리 주문액은 집계 정의가 다를 수 있습니다. 채널별 수치를 함께 확인하세요.</li><li>상품·브랜드 순위 밖의 데이터를 0원으로 가정하지 않습니다. 전년에만 있던 카테고리도 포함합니다.</li><li>원가·수수료·광고비·방문수·목표 자료가 없으므로 이익, ROAS, 전환율, 목표 달성률은 계산하지 않습니다.</li></ul>`);
+ manufacturerAudit(c)+categoryAudit(c)+panel('해석 기준',`<ul><li>선택 기간 밖의 매출은 비교에서 제외하며 위 표에 금액을 표시합니다.</li><li>음수·0원 매출은 삭제하지 않습니다. 반품 여부는 원본 행의 의미를 확인해야 합니다.</li><li>월 전체 실적이 아닌 선택 일수의 누적 실적입니다. 동일 요일 비교는 같은 요일의 시작일과 같은 일수를 맞추며, 명절·공휴일 차이는 보정하지 않습니다.</li><li>다나와 판매액과 에누리 주문액은 집계 정의가 다를 수 있습니다. 채널별 수치를 함께 확인하세요.</li><li>상품·브랜드 순위 밖의 데이터를 0원으로 가정하지 않습니다. 전년에만 있던 카테고리도 포함합니다.</li><li>원가·수수료·광고비·방문수·목표 자료가 없으므로 이익, ROAS, 전환율, 목표 달성률은 계산하지 않습니다.</li></ul>`);
  setExport(['파일','시작일','종료일','전체행','선택행','전체매출','선택매출','기간밖매출','음수행'],files.map(f=>[f.name,f.start,f.end,f.rows,f.used,f.rev,f.selected,f.excluded,f.negative]));
 }
 function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -220,8 +221,8 @@ function manage(){if(!IS_EDITOR){$('view').innerHTML=panel('공개 자료 조회
  $('view').innerHTML=panel('최신 매출 파일 업로드',`<p>다나와·에누리 XLS 파일을 함께 선택하세요. 현재와 동일한 HTML 표 형식의 XLS 및 일반 XLSX를 지원합니다. 파일의 헤더와 판매일로 채널·연도를 자동 판별합니다.</p><input type="file" id="files" multiple accept=".xls,.xlsx"><p class="muted">실수로 기존 자료를 지우지 않도록 교체 대상을 확인한 뒤 적용합니다. 기존 기간은 유지하고 새 날짜는 추가합니다. 업로드에 실제로 포함된 날짜의 같은 채널·연도·중분류 자료만 교체합니다. 같은 날짜·채널·연도·중분류가 여러 파일에 겹치면 중복 집계를 막기 위해 적용하지 않습니다. 해당 범위의 전체 자료를 한 파일로 준비하세요.</p><div id="upload-preview"></div>`)+
  panel('백업과 복원',`<button id="backup">전체 데이터 JSON 백업</button> <label style="display:inline-block">백업 불러오기 <input id="restore" type="file" accept=".json"></label><p>복원은 현재 데이터 전체를 대체합니다. 업로드 후에는 백업을 보관하세요. 현재 변경은 이 브라우저의 초안입니다. 공개 자료용 JSON을 내려받아 GitHub의 data/public.json을 교체해야 공개 화면에 반영됩니다.</p><button id="builtin">파일 분석 데이터 비우기</button><div id="manage-status" role="status"></div>`);
  $('files').onchange=previewUpload;$('backup').onclick=()=>download('가구침구_매출백업.json',JSON.stringify({version:30,rows:data,audit,internalSnapshots},null,2),'application/json');
- $('restore').onchange=async e=>{try{const obj=JSON.parse(await e.target.files[0].text());if(![26,27,30].includes(obj.version))throw Error('지원하는 대시보드 백업 형식이 아닙니다.');validateRows(obj.rows);if(!confirm('백업 데이터로 현재 파일 자료와 내부 카테현황을 모두 교체할까요?'))return;if(obj.internalSnapshots)validateInternal(obj.internalSnapshots);data=obj.rows.map(clean);internalSnapshots=obj.internalSnapshots||[];audit=Array.isArray(obj.audit)?obj.audit:[];saveData();setupSelectors();}catch(e){$('manage-status').textContent='복원 실패: '+e.message;}};
- $('builtin').onclick=()=>{if(confirm('브라우저의 파일 분석 데이터를 비울까요? 내부 카테현황은 유지됩니다. 먼저 JSON 백업을 보관하세요.')){data=BUILTIN.map(clean);audit=AUDIT.slice();saveData();setupSelectors();}};
+ $('restore').onchange=async e=>{try{const obj=JSON.parse(await e.target.files[0].text());if(![26,27,30].includes(obj.version))throw Error('지원하는 대시보드 백업 형식이 아닙니다.');validateRows(obj.rows);if(!confirm('백업 데이터로 현재 파일 자료와 내부 카테현황을 모두 교체할까요?'))return;if(obj.internalSnapshots)validateInternal(obj.internalSnapshots);data=cleanSalesRows(obj.rows);internalSnapshots=obj.internalSnapshots||[];audit=Array.isArray(obj.audit)?obj.audit:[];saveData();setupSelectors();}catch(e){$('manage-status').textContent='복원 실패: '+e.message;}};
+ $('builtin').onclick=()=>{if(confirm('브라우저의 파일 분석 데이터를 비울까요? 내부 카테현황은 유지됩니다. 먼저 JSON 백업을 보관하세요.')){data=cleanSalesRows(BUILTIN);audit=AUDIT.slice();saveData();setupSelectors();}};
  setExport([],[]);
 }
 function numeric(s,label){const t=String(s??'').trim().replace(/,/g,'').replace(/원$/,'');if(!t)return 0;const n=Number(t);if(!Number.isFinite(n))throw Error(label+'에 숫자가 아닌 값이 있습니다: '+t.slice(0,40));return n;}
@@ -240,7 +241,7 @@ async function parseFile(file){
  const output=[];for(const [i,r] of rows.slice(hi+1).entries()){
   if(r.every(x=>!String(x).trim()))continue;
   const dt=normalizedDate(get(r,d?'판매일':'체결일'));if(!goodDate(dt))throw Error(file.name+': '+(i+hi+2)+'행 판매일을 확인해 주세요. 합계 행은 제거해 주세요.');
-  output.push(clean({channel:d?'danawa':'enuri',year:+dt.slice(0,4),date:dt,rev:numeric(get(r,d?'판매액':'주문액'),'매출'),qty:numeric(get(r,d?'판매량':'주문수량'),'수량'),brand:get(r,d?'브랜드':'제조사'),mall:String(get(r,'쇼핑몰')),name:get(r,d?'다나와상품명':'상품명')||get(r,d?'협력사 상품명':'쇼핑몰 상품명'),pid:String(get(r,d?'D코드':'에누리 모델번호')),sid:String(get(r,d?'협력사 상품코드':'상품코드')),mid:get(r,'중분류'),sub:get(r,'소분류'),det:get(r,'세분류'),cat:String(get(r,'카테고리')),reg:get(r,'등록일'),rank:numeric(get(r,'인기순위'),'인기순위'),source:file.name}));
+  output.push(clean({channel:d?'danawa':'enuri',year:+dt.slice(0,4),date:dt,rev:numeric(get(r,d?'판매액':'주문액'),'매출'),qty:numeric(get(r,d?'판매량':'주문수량'),'수량'),brand:get(r,d?'브랜드':'제조사'),mall:String(get(r,'쇼핑몰')),...(!d?{merchantName:get(r,'쇼핑몰 상품명'),manufacturerOriginal:get(r,'제조사')}:{}),name:get(r,d?'다나와상품명':'상품명')||get(r,d?'협력사 상품명':'쇼핑몰 상품명'),pid:String(get(r,d?'D코드':'에누리 모델번호')),sid:String(get(r,d?'협력사 상품코드':'상품코드')),mid:get(r,'중분류'),sub:get(r,'소분류'),det:get(r,'세분류'),cat:String(get(r,'카테고리')),reg:get(r,'등록일'),rank:numeric(get(r,'인기순위'),'인기순위'),source:file.name}));
  }
  validateRows(output);output.warnings=warnings;return output;
 }
@@ -254,7 +255,7 @@ function planSalesUpload(existing,batches){
  const incoming=batches.flat();if(!incoming.length)throw Error('업로드할 매출 행이 없습니다.');
  const keys=new Set(owners.keys()),removed=[],retained=[];
  for(const row of existing)(keys.has(replaceKey(row))?removed:retained).push(row);
- const rows=retained.concat(incoming);validateRows(rows);
+ const rows=cleanSalesRows(retained.concat(incoming));validateRows(rows);
  return {incoming,keys,removed,retained,rows};
 }
 function salesAudit(rows){
@@ -315,6 +316,10 @@ function malls(c){
  $('mall-select').onchange=e=>{selectedMall=e.target.value;render();};$('mall-sort').onchange=e=>{mallSort=e.target.value;render();};
  $('mall-detail-csv').onclick=()=>{const headers=['쇼핑몰','상품명','브랜드','채널','전년매출','당년매출','증감액','전년수량','당년수량'];const rows=prods.map(r=>[selectedMall,r.sample.name,r.sample.brand,cname(r.sample.channel),r.a,r.b,r.diff,r.qa,r.qb]);download('쇼핑몰_상품분석_'+c.s+'_'+c.e+'.csv','\ufeff'+[headers,...rows].map(r=>r.map(x=>'"'+String(x??'').replace(/^[=+@\t\r]/,"'").replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8');};
  setExport(['쇼핑몰','전년매출','당년매출','증감액','전년수량','당년수량','전년비중(%)','당년비중(%)'],all.map(r=>[r.key,r.a,r.b,r.diff,r.qa,r.qb,share(r.a,c.ra),share(r.b,c.rb)]));
+}
+function manufacturerAudit(c){
+ const rows=c.a.concat(c.b).filter(r=>r.channel==='enuri'),filled=rows.filter(r=>r.manufacturerBasis==='쇼핑몰 상품명 일치'),ambiguous=rows.filter(r=>r.manufacturerBasis==='복수 제조사 일치');
+ return panel('에누리 제조사 보완',`<p>선택 기간 보완 ${won(filled.length)}행 · 복수 일치로 미확인 유지 ${won(ambiguous.length)}행</p><small>원본 제조사가 비어 있거나 기존 자료에서 미확인인 행만 보완합니다. 전체 에누리 자료의 원본 제조사명과 쇼핑몰 상품명이 단어 경계에서 일치할 때 적용합니다. 기존 JSON에 쇼핑몰 상품명(G열)이 별도 저장되지 않은 행은 일반 상품명으로 대체하지 않고 미확인으로 유지합니다. 원본 에누리 XLS/XLSX를 업로드하면 G열을 보존하고 보완할 수 있습니다. 원본 제조사는 보존하며 보완한 이름을 다시 사전으로 사용하지 않습니다.</small>`+table(['적용 제조사','근거','행 수','양년 선택기간 매출'],[...group(filled,r=>JSON.stringify([r.brand,r.manufacturerBasis])).values()].sort((a,b)=>b.rev-a.rev).map(r=>[esc(r.sample.brand),esc(r.sample.manufacturerBasis),won(r.rows.length),won(r.rev)])));
 }
 function categoryAudit(c){
  const rows=[...group(c.a.concat(c.b).filter(r=>r.channel==='enuri'),r=>JSON.stringify([r.cat,r.sub,r.det,r.categoryBasis])).values()].sort((a,b)=>b.rev-a.rev);
@@ -691,7 +696,7 @@ async function loadPublishedData(force=false){
   const changed=text!==publishedText||!publicReady;publicReady=true;
   if(changed||force){
    const prior={};for(const id of ['channel','section','subcategory','current','previous','comparison','start','end'])prior[id]=$(id).value;
-   data=payload.rows.map(clean);audit=payload.audit;internalSnapshots=payload.internalSnapshots;publishedText=text;draftDirty=false;
+   data=cleanSalesRows(payload.rows);audit=payload.audit;internalSnapshots=payload.internalSnapshots;publishedText=text;draftDirty=false;
    if(IS_EDITOR)localStorage.removeItem(DRAFT_KEY);
    setupSelectors();
    for(const id of ['channel','section']){if(Array.from($(id).options).some(o=>o.value===prior[id]))$(id).value=prior[id];}updateSubcategories();
