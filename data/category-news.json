@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T09:30:56.687545+09:00",
-  "attemptedAt": "2026-12-01T09:30:56.687545+09:00",
+  "updatedAt": "2026-12-01T19:51:56.851249+09:00",
+  "attemptedAt": "2026-12-01T19:51:56.851249+09:00",
   "windowStart": "2026-11-02",
   "windowEnd": "2026-12-01",
   "status": "ok",
@@ -99,6 +99,66 @@
       "insight": "브랜드별 매출·수량 증감과 비교하세요. 회사 전체 실적과 우리 채널 실적의 범위는 다릅니다."
     },
     {
+      "title": "시몬스, 연말 맞아 ‘엔드 오브 이어 프로모션’ 진행…매트리스·프레임·베딩 할인",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAwVzM3SmswV0lOblo0ZnZKWElzTDJ5NHp5OGJrU1JmeVpiQ20ycXlKcC1mYW9HcDE2Zmp5OWxrUE82elUwdzlCeWl6ZklXcnJZZFhPWnBxUVctMEZSdjdmaHVfZnI?oc=5",
+      "source": "서울경제TV",
+      "date": "2026-12-01",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "시몬스, ‘엔드 오브 이어’ 프로모션 ··· “매트리스 2개+프레임 사면 추가 할인”",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1GSVR4ZkxERzREQ0dZMDBDMHFDeWdvbGd3VU12U2o5R2lSN2ZRMUEtV1B6cTRISFZiWHJ2elRWT3FwMkxOOF9tdURhRUdhSEV0ZDRORUlyRXVyRDBsc0M1eExoeV96MDNnX2gwRA?oc=5",
+      "source": "데이터넷",
+      "date": "2026-12-01",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "시몬스, ‘엔드 오브 이어 프로모션’ 진행… 매트리스·침실 가구 할인",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1JUDdtNWc5aWFNSmtDd3pFcGw0ZXZmenZpNkV1RGNfMC0zWk9uVjk4WTRaMENKSHk0YXRfMm45al9tVTJNQ3NvRE1wOW5uQlRmcW15U3N3Ynl0Rm9MdVZGR21WUTYyNlHSAWtBVV95cUxOUTVHNk9aNTNURTgxT0xZZVhuSHhvVEh0VWhDUXlnR2R2dXhlak1MMjlhem0yUHpUcl9qYXJsdmJWYlBTNG1WMVRIX2pHME13RHRWdnpxZF90dkxCOU9ZbEptclh3aVpYZkt1MA?oc=5",
+      "source": "핸드메이커",
+      "date": "2026-12-01",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "시몬스, 연말 ‘엔드 오브 이어 프로모션’ 진행...뷰티레스트·뷰티레스트 블랙 할인",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE52T1g5cHBaamRmVVVTdGdHSjBDRTFFYUJYc0lTbEswUFp1YVBrXzZnOGpENjFCM0oycGF5Mzl6dU5TU1BIcTFwdUtrVTRKU242M2F3bXdoTHZPMU0xQjNaanF3a29OYmJOUWljTWJBb0lNc2swWDVlOTVIOA?oc=5",
+      "source": "빅데이터뉴스",
+      "date": "2026-12-01",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
       "title": "[신제품] 시몬스, 테라스 카페 겨울 신메뉴 3종 출시",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1KQ01KVUVsZ2I2Q3Y5clJOZHU0UFZoTUNVbmh6amFDQjQ3YWxJN2k2dzVQWW9qYkFlWFotZmRlbW9lOFlDYmYyeTBnbnBINEZsZHdlVGMxNkV2REZoRGIybUIyNFBQUjJkcEJ6Q013LTB3MVBi?oc=5",
       "source": "파이낸셜포스트",
@@ -144,160 +204,10 @@
       "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
     },
     {
-      "title": "케어모아, 전동식 의료용 침대 ‘안심핏베드’ 출시···요양시설 대상 프로모션 진행",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9mZE5TWXd1RUxVejVjUHlPcWZ1cWxpU0RnVUxLYklGQ25HelluaW5URm5jRkRuLW1YbWdMcWszN19BZXppU1dic0Y0aHJjQk9NZDM4dElZT1Fka3ZFaExZdmFSVkFEOXF5YXNvUWpVVmjSAXBBVV95cUxPZmROU1l3dUVMVXo1Y1B5T3FmdXFsaVNEZ1VMS2JJRkNuR3pZbmluVEZuY0ZEbi1tWG1nTHFrMzdfQWV6aVNXYnNGNGhyY0JPTWQzOHRJWU9RZGt2RWhMWXZhUlZBRDlxeWFzb1FqVVZo?oc=5",
-      "source": "이넷뉴스",
-      "date": "2026-11-30",
-      "keywords": [
-        "침대"
-      ],
-      "topic": "신상품·출시",
-      "score": 1,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
-    },
-    {
-      "title": "“백화점 VIP는 명품만 구매?” 한우·화장품·침대도 더 산다",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE42Um56SjNFT3hPRl9xajRLSkdsRUNncVI1ZFpydzVqdWlic3Nva3dKZTMxbWo3RjN5WW0zNW5pRWxmMXB3ZGVmWmdXZE10bE5DY29peU53?oc=5",
-      "source": "헤럴드경제",
-      "date": "2026-11-26",
-      "keywords": [
-        "침대"
-      ],
-      "topic": "판매 채널",
-      "score": 1,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "채널·쇼핑몰별 매출과 비중 변화를 확인하세요."
-    },
-    {
-      "title": "교원 웰스, 대한민국 대표 흙침대 브랜드 '흙표흙침대'와 손잡고 '미네랄황토 흙매트 Plus' 단독 출시",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5IMzZxWWFHLVVkb3JfUElVVlFJbVhGQUtfZ3lyNEhIekplX1docmZRUFJVbXhNVWVNNGVfbUdUNmFxR0ZqQUFubzNyT2Y3SVU?oc=5",
-      "source": "https://www.didimkorea.net/",
-      "date": "2026-11-22",
-      "keywords": [
-        "침대"
-      ],
-      "topic": "신상품·출시",
-      "score": 1,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
-    },
-    {
-      "title": "침대도 빌려쓰는 시대?…렌탈계약 전에 신중히 고민해야 할 사안은?",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0wd1RVaVZOT3haT1pSOFJ0bnJjNnViM0dYc3lEZE0yM0IwcXFtTEgyMUc4UllMWWtZUU5NWEp5MmhZWnY2azNzd3Nibk1hZUc5T090TGZNZ1Fmc0VtN003WjM4bWlKM3AySXdxLTdoamPSAXRBVV95cUxNVnlxbHZlVG1BUXF4dWhJTm0tNkJGTHJ2QjNZSDZuTGF1NXdHMGtlR3c5RDJYekpvNlRRQTdud0hRNW9UT1dmcFJFWjhhdWlDcUtsY0VPaVFrMjZPWG0yQndjcHlhWnVLakxSU2s0cTA5cTIydw?oc=5",
-      "source": "주간한국",
-      "date": "2026-11-19",
-      "keywords": [
-        "침대"
-      ],
-      "topic": "판매 채널",
-      "score": 1,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "채널·쇼핑몰별 매출과 비중 변화를 확인하세요."
-    },
-    {
-      "title": "\"서점서 밤새 책 읽었어요\"…씰리침대 행사참여",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0xSFdjLTdHeE42ZTNDMTE2bVpldTFYcjlyVUN2SjU2RGJYZjRyRkNxLUlORDFJSERZb2RVSnFIa0RKRGhFMGRjSEVZQVhQWjZZeGNTSTdPVi1hQ1U5OEZ5VNIBeEFVX3lxTE9vVVE4ZUxLcnBHOHY4OW9XeUU4aG0xMU1MNzk1RG16NHF3TmFucVNDU0t1ZHdpOF9UZGRLc29PY1dmUGs5ZVA1TEdFa09kTS15RllvVkhMSzVKOWVST0NWS2lTdGxpX1k4aWV3VVJLNmhubWxIVTJ5Vg?oc=5",
-      "source": "뉴시스",
-      "date": "2026-11-17",
-      "keywords": [
-        "침대"
-      ],
-      "topic": "행사·프로모션",
-      "score": 1,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
-    },
-    {
-      "title": "“크리스마스 구경하고 붕어빵까지”…시몬스, 겨울 신메뉴 출시",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1Pc1JIRUdhUWFNRmRaeE1xVl9NcWFRcFlkMTExYnd0ZlVDamR1am51TEVBdkxrR3ZscWwzVG90THVfaGY5XzdPbnFRbnlHazFWQllCTUFROTJ2ejVCUGR1c2MzelE?oc=5",
-      "source": "서울경제TV",
-      "date": "2026-11-13",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "신상품·출시",
-      "score": 1,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
-    },
-    {
-      "title": "시몬스 테라스, 겨울 신메뉴 출시…크리스마스 분위기 더한다",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBiZGRYWGVxNFdLR0FoOHVyakhTZUZheFFDQkwwWktzVlpVYzdjSU5LY3ItejM3ZVF5LUxBYjNjTmdKUjRTZ1Z4UG4tTTh1a0xrdDZMbHRLZlhvRm82bGVEanctT3g?oc=5",
-      "source": "뉴스1",
-      "date": "2026-11-13",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "신상품·출시",
-      "score": 1,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
-    },
-    {
-      "title": "시몬스 그로서리 스토어, 카페 겨울 신메뉴 출시",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBFSjljR20zcC0xS2Y3WW9CbC1lTDVySEY0WklEakxzVlVyWWZITTRSSkEzMGZKaUhwUFlReTNicjkwNm9wWTlHWXh2VHAzNGsyNjhIRFhfTdIBU0FVX3lxTE5LUmtYMnhIZDhfdjBLd3VLT2Z3QVZlazhiSXRTSjU1MGxGazZpTDF0MV9DZHFOVmw5Nlc1OElIWHBOeDVTd1ZVeUZNR3pMRXJ0LS1v?oc=5",
-      "source": "KPI뉴스",
-      "date": "2026-11-13",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "신상품·출시",
-      "score": 1,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
-    },
-    {
-      "title": "시몬스, 복합문화공간 ‘시몬스 그로서리 스토어’ 겨울 시즌 신메뉴 출시",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB2Q3hwQzhDX3EtejNBYmpvWG1GendJZlN4SGlCSTBkS3liUEpwQnFDMWR4ay1BckFKTUpDLUpDT05NNHE5b29acEZGcnB5UUtVRnNHam11NExGV0JkQVU5WTlSZUpJWlVEMFHSAW5BVV95cUxOWlZwOEYzTE1Za2k5X0lpWW5KMXVoWE51OXpDQl95MnVmMF9mQ2d6bGdHY1JkbkJfSF9uS0wtQ1JwWnVUQ252NkRSOFFnSGpNVnFDN1JtQURxN3ktY2ZKUGozZG0yVWFjX1BFVjJuUQ?oc=5",
-      "source": "파이낸셜투데이",
-      "date": "2026-11-13",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "신상품·출시",
-      "score": 1,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
-    },
-    {
-      "title": "시몬스 그로서리 스토어, 겨울 신메뉴 출시…음료 3종·붕어빵 마련",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8yaWZIZ2QtWlNvNk9ERklLWENBd1VpRVkwdVNCNmh3Nl9nbHdQRkdVY2pRRXd5Wi1tTlo1R0tDOTBKcUhnMjFjMGoxcXhNODdwOWNVWjlLNHZfWlQt?oc=5",
-      "source": "뉴스핌",
-      "date": "2026-11-13",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "신상품·출시",
-      "score": 1,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
-    },
-    {
-      "title": "'별빛 테라스, 크리스마스가 빛나는 곳' 시몬스 ESG 복합문화 행사 일루미네이션 무료 콘서트 개최 _ 공존경영",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE82em1OZ3VxTzNtX1ZuUDFnaFhxUzlOWjdaWW1US2tzNFV1ZklkZ3RlNWktTHZtX1hWNXVMM01tWXpabXhVeUdzRjZjR2MxOUJDYzNYSjlKdmxXZGQyOGlVNVZLcnNmZw?oc=5",
-      "source": "자투리경제",
-      "date": "2026-11-11",
+      "title": "할인 판매하면 '대리점 계약 해지' 조항…시몬스, 공정위 제재",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE14emxBdjF3R0xQSjFPemJYV1F6Y24zT2RoYlltRXM2S1dHSDVGUEF0S1dQSHo1NTM1cjA2UDZtMVVqMnlJYkhOT3A1ZEdhUnRuaWd5ME9TdF81UFg2YjRWM9IBYEFVX3lxTE14emxBdjF3R0xQSjFPemJYV1F6Y24zT2RoYlltRXM2S1dHSDVGUEF0S1dQSHo1NTM1cjA2UDZtMVVqMnlJYkhOT3A1ZEdhUnRuaWd5ME9TdF81UFg2YjRWMw?oc=5",
+      "source": "연합뉴스",
+      "date": "2026-12-01",
       "keywords": [
         "시몬스"
       ],
@@ -307,6 +217,96 @@
       "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
       "evidence": "본문·핵심 수치 미검증",
       "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "시몬스의 대리점 갑질 … 가격 안 지키면 계약 끊고 사생활까지 들여다봐",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPYmY3Qy1Qa19OX3Zrd2xvZ1N1MlVwVm1KUHlHRTN1T1NWZklUVkdCa2t5dENPcmNYSTFQLUpHZURuVnhKOWd2VXF0ZmFHcVg5bU9SYm9oOGVuZElySnJ2cUh4M0VodVlqQWxyUjRqTEdDbzJyMHd5TUpueml1V1pLbNIBgAFBVV95cUxPYmY3Qy1Qa19OX3Zrd2xvZ1N1MlVwVm1KUHlHRTN1T1NWZklUVkdCa2t5dENPcmNYSTFQLUpHZURuVnhKOWd2VXF0ZmFHcVg5bU9SYm9oOGVuZElySnJ2cUh4M0VodVlqQWxyUjRqTEdDbzJyMHd5TUpueml1V1pLbA?oc=5",
+      "source": "뉴데일리 경제",
+      "date": "2026-12-01",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "가격·경쟁",
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "평균판매단가와 판매수량을 함께 비교하세요. 단가 변화에는 상품 구성 효과도 포함됩니다."
+    },
+    {
+      "title": "시몬스, 이천서 연말 무료 콘서트·크리스마스 조명 행사",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBCSllKS2hxaFFrd3pPRG51RVRFZDQ3M0dCRzh4ZDZ2QWllaVdqRlBjUWtfSU9fZzVTbnotQm1QYS0zTHZCck5Yb1BIYkRMOHN4bXJIc3dOeV9DdU5OYTNpYms2dk9Eam94RmZZRUlaLTcwd3PSAXNBVV95cUxQQkpZSktocWhRa3d6T0RudUVURWQ0NzNHQkc4eGQ2dkFpZWlXakZQY1FrX0lPX2c1U256LUJtUGEtM0x2QnJOWG9QSGJETDhzeG1ySHN3TnlfQ3VOTmEzaWJrNnZPRGpveEZmWUVJWi03MHdz?oc=5",
+      "source": "한국일보",
+      "date": "2026-12-01",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "시몬스, 할인판매 시 대리점 일방적 계약해지 등 공정위 제재",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE4zNVpuRV9icVIzZXZiSERXeUFUdVVTS0tmNm1DQU84b2t5azg0T2FrcjVTOUFBbjNzYlZkY0Fpd1pSX0Y4Mm42aGRoXzN5aUNiVHVyM2pkT1NSNGlzWkk3R0pnNm1jTTNaZGx6c3JWNjhwSW5aakJGRA?oc=5",
+      "source": "부산일보",
+      "date": "2026-12-01",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "최상위 라인 ‘뷰티레스트 블랙’ 합리적 가격에…시몬스, 연말 프로모션",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5TR3ZsREpWcGttMjg3R3hxZGljWnlxWldmcFZDMk83cldTbENTWDhmdGdsbW1LeDRGX0FjM0pNOTA1UmNTWWhRZmZ4d2QwaW5TTXo0emVGTmwyMkRtX1d0ZFl0Y9IBbEFVX3lxTE9neDZSSGhQcGJwSUNaZGtrTDEtSGlLbm1Jbi1WN3ozTmIyVFFTS2daQTU5cUJkQXowZ2l4bkJUQ1RsQW4zLXBhQ09pRXZCQnJpczZKY1JsejVUNnBUSC1uWnd2UWFLU3Z6ZFk2VQ?oc=5",
+      "source": "소셜밸류",
+      "date": "2026-12-01",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "시몬스, '엔드 오브 이어' 프로모션 진행...이브닝 배송·배송비 무료",
+      "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQbEdJYnpVckxKYS1pS3ZIOFFhX1piZl9KeG1MQ3E2VlVaTm5la2hMZFNudGVLOXVfSzlYVE5IVVAzZnVGSUVJckI1N3JxNktTSXVENG1rLUpCWWkwcGpybDRGRTQ2VEZhdXZpU2xXWnZZTnh3anljVGkzUkg5ZFEtSmY5MEJpZGxyQU0xdFVCMlFkcTBfRVV1SWQydzVLVTMxaDFMWnptbS1VVUFFdndJZFg5a3hraWFONjVTMHBLYzlKUkRDWVVRU2xoOUZsdXg2MlB1WWdUa3lWekhXOTRUTlhJOENRLXVmSEdjeXhKSmlpT2FIZUF5S1VITFQ3c3BlMlNkOTRYQVpsdnR3bkVqSjBPa1VSVnp6?oc=5",
+      "source": "데일리안",
+      "date": "2026-12-01",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "﻿F/W 신제품 프레임 4종과 함께 사면 추가 할인…시몬스 ‘엔드 오브 이어 프로모션’",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFAtSi1lWXRuSzFZWDJSbTk2RVVSWFFVOEsxYWstaHctLXotVi1QV0QwZWxva2lUaXlHZ2VJd0lkMzhNQ2dYaWhTVF90RFl2ZmhVVlpsbEJ3YUxuNnhOVDNTNm8xRUdaTU9TaFZ2c0ZnSjFfUdIBckFVX3lxTFAtSi1lWXRuSzFZWDJSbTk2RVVSWFFVOEsxYWstaHctLXotVi1QV0QwZWxva2lUaXlHZ2VJd0lkMzhNQ2dYaWhTVF90RFl2ZmhVVlpsbEJ3YUxuNnhOVDNTNm8xRUdaTU9TaFZ2c0ZnSjFfUQ?oc=5",
+      "source": "한국목재신문",
+      "date": "2026-12-01",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "신상품·출시",
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
     }
   ]
 }
