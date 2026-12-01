@@ -11,7 +11,14 @@ articles=mod.parse_feed(xml.encode(),now);assert len(articles)==1 and articles[0
 assert len(mod.dedupe(articles+articles))==1
 assert mod.classify('침대 영업이익 감소')[0]=='매출·실적'
 assert mod.classify('침대 협찬 기부 행사') is None
-assert mod.classify('침대 신제품 출시') is None
+assert mod.classify('침대 신제품 출시')[0]=='신상품·출시'
+assert mod.classify('시몬스 신상품 매트리스 출시')[0]=='신상품·출시'
+assert mod.classify('에이스침대 신학기 행사 프로모션')[0]=='행사·프로모션'
+assert mod.classify('슈퍼싱글 기획전 타임딜')[0]=='행사·프로모션'
+assert mod.classify('침대 신제품 출시 후 매출 증가')[0]=='매출·실적'
+assert mod.classify('스마트폰 신제품 출시') is None
+assert mod.classify('책상만 바꾸려다 침대까지…가구업계, 겨울방학 앞두고 학생방 경쟁') is not None
+assert mod.parse_feed(('<rss><channel>'+item('침대 신제품 출시')+item('시몬스 프로모션 행사',url='https://news.google.com/b')+'</channel></rss>').encode(),now)[1]['topic']=='행사·프로모션'
 assert mod.classify('시몬스 매장 열어 혼수 수요 공략') is None
 assert mod.classify('[유통 브리프] 시몬스 온라인 행사') is None
 assert mod.classify('시몬스 신규점 오픈 수요 공략') is None
@@ -32,7 +39,11 @@ with sync_playwright() as p:
   page.locator('[data-tab="news"]').click();page.wait_for_selector('#news-keyword')
   assert '에이스침대' in page.locator('#view').inner_text()
   page.select_option('#news-review','제목 기준 후보');assert '선택한 조건의 기사가 없습니다' in page.locator('#view').inner_text()
-  page.select_option('#news-review','all');page.select_option('#news-keyword','슈퍼싱글');assert page.evaluate('exportRows.length')==0
+  page.select_option('#news-review','all')
+  page.select_option('#news-topic','행사·프로모션')
+  assert '학생방 경쟁' in page.locator('#view').inner_text() and '11월 30일' in page.locator('#view').inner_text()
+  page.select_option('#news-topic','신상품·출시');assert '선택한 조건의 기사가 없습니다' in page.locator('#view').inner_text()
+  page.select_option('#news-topic','all');page.select_option('#news-keyword','슈퍼싱글');assert page.evaluate('exportRows.length')==0
   page.select_option('#news-keyword','에이스침대');assert page.evaluate('exportRows.length')>=1
   with page.expect_download() as dl:page.locator('#csv').click()
   assert '아시아타임즈' in Path(dl.value.path()).read_text('utf-8-sig')
