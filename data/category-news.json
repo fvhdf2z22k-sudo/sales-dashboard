@@ -1,12 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T10:41:25.100689+09:00",
-  "attemptedAt": "2026-11-30T10:41:25.100689+09:00",
-  "windowStart": "2026-11-01",
-  "windowEnd": "2026-11-30",
+  "updatedAt": "2026-12-01T09:30:56.687545+09:00",
+  "attemptedAt": "2026-12-01T09:30:56.687545+09:00",
+  "windowStart": "2026-11-02",
+  "windowEnd": "2026-12-01",
   "status": "ok",
   "errors": [],
   "articles": [
+    {
+      "title": "책상만 바꾸려다 침대까지…가구업계, 겨울방학 앞두고 학생방 경쟁",
+      "url": "https://www.segye.com/newsView/20261127505041",
+      "source": "세계일보",
+      "date": "2026-11-27",
+      "keywords": [
+        "침대"
+      ],
+      "topic": "행사·프로모션",
+      "review": "원문 확인",
+      "summary": "학생방 경쟁이 책상·의자에서 침대와 수납가구를 함께 구성하는 패키지로 확대되는 흐름을 소개합니다. 신제품과 방학·신학기 판촉을 함께 다뤘습니다.",
+      "evidence": "일룸의 학생방 프로모션은 2026년 11월 28일~2027년 1월 25일. 결제 금액에 따른 적립·증정 조건이 있으며 최대 혜택은 모든 구매에 적용되는 할인이 아닙니다. 데스커의 패키지 할인 행사는 기사상 11월 30일까지로 이미 종료된 일정입니다.",
+      "insight": "학생용 슈퍼싱글·수납침대와 세트 상품의 판매 비중을 확인하세요. 기사일·출시일·브랜드별 행사 기간을 구분하고, 행사 대상과 혜택 조건을 원문에서 확인하세요."
+    },
     {
       "title": "에이스침대, 외형 키웠지만 내실은 약화…원가 상승에 발목",
       "url": "https://www.asiatime.co.kr/article/20261123500301",
@@ -55,6 +69,96 @@
       "insight": "브랜드별 매출·수량 증감과 비교하세요. 회사 전체 실적과 우리 채널 실적의 범위는 다릅니다."
     },
     {
+      "title": "“블프에 매트리스 사세요”…씰리침대, 온라인스토어 할인 프로모션 진행",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5oaUc2anZDYi03bng1SWJyTXBqQTR4dDFBSUJkUFlwTmVNc19DSGVFM2FwMUdHWmpUUDRDWERRN0JhemNZcW5xV2VQQ0lHbjlfcG1DeVdIRlJOeGVISlFLZXFuWWdiU2IxM1hkaUl5VlRoaGhNeVHSAWZBVV95cUxQdWpTZHVpVkJyaHZhdHpvcVlCMW5xU0xFT2hUSldJVzhZSU5fZlFVSXVUUlR6TDEzQlNsdVdhOERyR09odEdLTGx3NVI5NFFwNWdhc1JQNFJTazhHbUMwZlJPUGw1RHc?oc=5",
+      "source": "동아일보",
+      "date": "2026-11-12",
+      "keywords": [
+        "침대"
+      ],
+      "topic": "행사·프로모션",
+      "score": 3,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "‘연매출 60억’ 손지창, 경품 스케일도 ‘억’ 소리…2000만원 침대까지",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQlpxUEhrc3ZkVy1Cdl9PWWZhRmYxWkdmclJXV2dRbHEtT3VBZXNOTDRtSlN0NUFiMzZhd1RTN3NSNGNaUU93aEFuLTFfQVhvTm1NWk1yWko2OGZBZl81dV9WS2FOWThhaW5Xa2c2N256VFhRNWkzLWVSbk1hdTFUQzR6aUh5MEZwbUR5TUxmYw?oc=5",
+      "source": "조선일보",
+      "date": "2026-11-02",
+      "keywords": [
+        "침대"
+      ],
+      "topic": "매출·실적",
+      "score": 3,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "브랜드별 매출·수량 증감과 비교하세요. 회사 전체 실적과 우리 채널 실적의 범위는 다릅니다."
+    },
+    {
+      "title": "[신제품] 시몬스, 테라스 카페 겨울 신메뉴 3종 출시",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1KQ01KVUVsZ2I2Q3Y5clJOZHU0UFZoTUNVbmh6amFDQjQ3YWxJN2k2dzVQWW9qYkFlWFotZmRlbW9lOFlDYmYyeTBnbnBINEZsZHdlVGMxNkV2REZoRGIybUIyNFBQUjJkcEJ6Q013LTB3MVBi?oc=5",
+      "source": "파이낸셜포스트",
+      "date": "2026-11-13",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "신상품·출시",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
+    },
+    {
+      "title": "씰리침대, 연말 맞아 백화점·판매점서 할인 프로모션 진행",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB6WHJRcGNvZkdXZWRmUy1TTlU4TTBUdGdIREJzMi1MVDQwSUxOU1pUeE51eUpQOU5LeEF3RDE2c0ZyT1BHc0p3QVZNS3BYbTBQX0NEWXg1Z3VXZ2t6cGtGQXV3?oc=5",
+      "source": "이코노미스트",
+      "date": "2026-11-06",
+      "keywords": [
+        "침대"
+      ],
+      "topic": "행사·프로모션",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "시몬스 N32, '두 낫 슬립' 프로모션...폼 매트리스·모션베드 할인",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB1V2daTFQ3SG8zY1k5bU5obHF4b3JWWUJ0eFFBd1lPU3p4emVKUEtjNlZwQTF0WlpuOUh1T2JWNlBtX1VRcktwN2JXV0dzbzRlbUYwVEZTWGc4Mmlk?oc=5",
+      "source": "뉴스핌",
+      "date": "2026-11-02",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "케어모아, 전동식 의료용 침대 ‘안심핏베드’ 출시···요양시설 대상 프로모션 진행",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9mZE5TWXd1RUxVejVjUHlPcWZ1cWxpU0RnVUxLYklGQ25HelluaW5URm5jRkRuLW1YbWdMcWszN19BZXppU1dic0Y0aHJjQk9NZDM4dElZT1Fka3ZFaExZdmFSVkFEOXF5YXNvUWpVVmjSAXBBVV95cUxPZmROU1l3dUVMVXo1Y1B5T3FmdXFsaVNEZ1VMS2JJRkNuR3pZbmluVEZuY0ZEbi1tWG1nTHFrMzdfQWV6aVNXYnNGNGhyY0JPTWQzOHRJWU9RZGt2RWhMWXZhUlZBRDlxeWFzb1FqVVZo?oc=5",
+      "source": "이넷뉴스",
+      "date": "2026-11-30",
+      "keywords": [
+        "침대"
+      ],
+      "topic": "신상품·출시",
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
+    },
+    {
       "title": "“백화점 VIP는 명품만 구매?” 한우·화장품·침대도 더 산다",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE42Um56SjNFT3hPRl9xajRLSkdsRUNncVI1ZFpydzVqdWlic3Nva3dKZTMxbWo3RjN5WW0zNW5pRWxmMXB3ZGVmWmdXZE10bE5DY29peU53?oc=5",
       "source": "헤럴드경제",
@@ -68,6 +172,21 @@
       "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
       "evidence": "본문·핵심 수치 미검증",
       "insight": "채널·쇼핑몰별 매출과 비중 변화를 확인하세요."
+    },
+    {
+      "title": "교원 웰스, 대한민국 대표 흙침대 브랜드 '흙표흙침대'와 손잡고 '미네랄황토 흙매트 Plus' 단독 출시",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5IMzZxWWFHLVVkb3JfUElVVlFJbVhGQUtfZ3lyNEhIekplX1docmZRUFJVbXhNVWVNNGVfbUdUNmFxR0ZqQUFubzNyT2Y3SVU?oc=5",
+      "source": "https://www.didimkorea.net/",
+      "date": "2026-11-22",
+      "keywords": [
+        "침대"
+      ],
+      "topic": "신상품·출시",
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
     },
     {
       "title": "침대도 빌려쓰는 시대?…렌탈계약 전에 신중히 고민해야 할 사안은?",
@@ -85,63 +204,109 @@
       "insight": "채널·쇼핑몰별 매출과 비중 변화를 확인하세요."
     },
     {
-      "title": "“블프에 매트리스 사세요”…씰리침대, 온라인스토어 할인 프로모션 진행",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5oaUc2anZDYi03bng1SWJyTXBqQTR4dDFBSUJkUFlwTmVNc19DSGVFM2FwMUdHWmpUUDRDWERRN0JhemNZcW5xV2VQQ0lHbjlfcG1DeVdIRlJOeGVISlFLZXFuWWdiU2IxM1hkaUl5VlRoaGhNeVHSAWZBVV95cUxQdWpTZHVpVkJyaHZhdHpvcVlCMW5xU0xFT2hUSldJVzhZSU5fZlFVSXVUUlR6TDEzQlNsdVdhOERyR09odEdLTGx3NVI5NFFwNWdhc1JQNFJTazhHbUMwZlJPUGw1RHc?oc=5",
-      "source": "동아일보",
-      "date": "2026-11-12",
-      "keywords": [
-        "침대"
-      ],
-      "topic": "가격·경쟁",
-      "score": 1,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "평균판매단가와 판매수량을 함께 비교하세요. 단가 변화에는 상품 구성 효과도 포함됩니다."
-    },
-    {
-      "title": "씰리침대, 연말 맞아 백화점·판매점서 할인 프로모션 진행",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB6WHJRcGNvZkdXZWRmUy1TTlU4TTBUdGdIREJzMi1MVDQwSUxOU1pUeE51eUpQOU5LeEF3RDE2c0ZyT1BHc0p3QVZNS3BYbTBQX0NEWXg1Z3VXZ2t6cGtGQXV3?oc=5",
-      "source": "이코노미스트",
-      "date": "2026-11-06",
-      "keywords": [
-        "침대"
-      ],
-      "topic": "가격·경쟁",
-      "score": 1,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "평균판매단가와 판매수량을 함께 비교하세요. 단가 변화에는 상품 구성 효과도 포함됩니다."
-    },
-    {
-      "title": "씰리침대, 11번가 ‘그랜드십일절’ 참여…시그니처 라인 연중 최대 할인",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5kRi1GUDhYR2xXeXRTZWNmTmpfWWNSUHJvd1JWdVlIdk1vbk1HaE8xakc1NFU0R2ttRnNQYnE3Mjd2cktYRW9BdGFoSHpielhPb1UtdXhyOGJUVUZLQnRpV2Q4WklxSUtHUGRUcw?oc=5",
-      "source": "뉴스탭",
-      "date": "2026-11-04",
-      "keywords": [
-        "침대"
-      ],
-      "topic": "가격·경쟁",
-      "score": 1,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "평균판매단가와 판매수량을 함께 비교하세요. 단가 변화에는 상품 구성 효과도 포함됩니다."
-    },
-    {
-      "title": "책상만 바꾸려다 침대까지…가구업계, 겨울방학 앞두고 학생방 경쟁",
-      "url": "https://www.segye.com/newsView/20261127505041",
-      "source": "세계일보",
-      "date": "2026-11-27",
+      "title": "\"서점서 밤새 책 읽었어요\"…씰리침대 행사참여",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0xSFdjLTdHeE42ZTNDMTE2bVpldTFYcjlyVUN2SjU2RGJYZjRyRkNxLUlORDFJSERZb2RVSnFIa0RKRGhFMGRjSEVZQVhQWjZZeGNTSTdPVi1hQ1U5OEZ5VNIBeEFVX3lxTE9vVVE4ZUxLcnBHOHY4OW9XeUU4aG0xMU1MNzk1RG16NHF3TmFucVNDU0t1ZHdpOF9UZGRLc29PY1dmUGs5ZVA1TEdFa09kTS15RllvVkhMSzVKOWVST0NWS2lTdGxpX1k4aWV3VVJLNmhubWxIVTJ5Vg?oc=5",
+      "source": "뉴시스",
+      "date": "2026-11-17",
       "keywords": [
         "침대"
       ],
       "topic": "행사·프로모션",
-      "review": "원문 확인",
-      "summary": "학생방 경쟁이 책상·의자에서 침대와 수납가구를 함께 구성하는 패키지로 확대되는 흐름을 소개합니다. 신제품과 방학·신학기 판촉을 함께 다뤘습니다.",
-      "evidence": "일룸의 학생방 프로모션은 2026년 11월 28일~2027년 1월 25일. 결제 금액에 따른 적립·증정 조건이 있으며 최대 혜택은 모든 구매에 적용되는 할인이 아닙니다. 데스커의 패키지 할인 행사는 기사상 11월 30일까지로 이미 종료된 일정입니다.",
-      "insight": "학생용 슈퍼싱글·수납침대와 세트 상품의 판매 비중을 확인하세요. 기사일·출시일·브랜드별 행사 기간을 구분하고, 행사 대상과 혜택 조건을 원문에서 확인하세요."
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "“크리스마스 구경하고 붕어빵까지”…시몬스, 겨울 신메뉴 출시",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1Pc1JIRUdhUWFNRmRaeE1xVl9NcWFRcFlkMTExYnd0ZlVDamR1am51TEVBdkxrR3ZscWwzVG90THVfaGY5XzdPbnFRbnlHazFWQllCTUFROTJ2ejVCUGR1c2MzelE?oc=5",
+      "source": "서울경제TV",
+      "date": "2026-11-13",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "신상품·출시",
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
+    },
+    {
+      "title": "시몬스 테라스, 겨울 신메뉴 출시…크리스마스 분위기 더한다",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBiZGRYWGVxNFdLR0FoOHVyakhTZUZheFFDQkwwWktzVlpVYzdjSU5LY3ItejM3ZVF5LUxBYjNjTmdKUjRTZ1Z4UG4tTTh1a0xrdDZMbHRLZlhvRm82bGVEanctT3g?oc=5",
+      "source": "뉴스1",
+      "date": "2026-11-13",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "신상품·출시",
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
+    },
+    {
+      "title": "시몬스 그로서리 스토어, 카페 겨울 신메뉴 출시",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBFSjljR20zcC0xS2Y3WW9CbC1lTDVySEY0WklEakxzVlVyWWZITTRSSkEzMGZKaUhwUFlReTNicjkwNm9wWTlHWXh2VHAzNGsyNjhIRFhfTdIBU0FVX3lxTE5LUmtYMnhIZDhfdjBLd3VLT2Z3QVZlazhiSXRTSjU1MGxGazZpTDF0MV9DZHFOVmw5Nlc1OElIWHBOeDVTd1ZVeUZNR3pMRXJ0LS1v?oc=5",
+      "source": "KPI뉴스",
+      "date": "2026-11-13",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "신상품·출시",
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
+    },
+    {
+      "title": "시몬스, 복합문화공간 ‘시몬스 그로서리 스토어’ 겨울 시즌 신메뉴 출시",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB2Q3hwQzhDX3EtejNBYmpvWG1GendJZlN4SGlCSTBkS3liUEpwQnFDMWR4ay1BckFKTUpDLUpDT05NNHE5b29acEZGcnB5UUtVRnNHam11NExGV0JkQVU5WTlSZUpJWlVEMFHSAW5BVV95cUxOWlZwOEYzTE1Za2k5X0lpWW5KMXVoWE51OXpDQl95MnVmMF9mQ2d6bGdHY1JkbkJfSF9uS0wtQ1JwWnVUQ252NkRSOFFnSGpNVnFDN1JtQURxN3ktY2ZKUGozZG0yVWFjX1BFVjJuUQ?oc=5",
+      "source": "파이낸셜투데이",
+      "date": "2026-11-13",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "신상품·출시",
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
+    },
+    {
+      "title": "시몬스 그로서리 스토어, 겨울 신메뉴 출시…음료 3종·붕어빵 마련",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8yaWZIZ2QtWlNvNk9ERklLWENBd1VpRVkwdVNCNmh3Nl9nbHdQRkdVY2pRRXd5Wi1tTlo1R0tDOTBKcUhnMjFjMGoxcXhNODdwOWNVWjlLNHZfWlQt?oc=5",
+      "source": "뉴스핌",
+      "date": "2026-11-13",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "신상품·출시",
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
+    },
+    {
+      "title": "'별빛 테라스, 크리스마스가 빛나는 곳' 시몬스 ESG 복합문화 행사 일루미네이션 무료 콘서트 개최 _ 공존경영",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE82em1OZ3VxTzNtX1ZuUDFnaFhxUzlOWjdaWW1US2tzNFV1ZklkZ3RlNWktTHZtX1hWNXVMM01tWXpabXhVeUdzRjZjR2MxOUJDYzNYSjlKdmxXZGQyOGlVNVZLcnNmZw?oc=5",
+      "source": "자투리경제",
+      "date": "2026-11-11",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 1,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
     }
   ]
 }
