@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T02:26:46.900904+09:00",
-  "attemptedAt": "2026-12-03T02:26:46.900904+09:00",
-  "windowStart": "2026-11-04",
-  "windowEnd": "2026-12-03",
+  "updatedAt": "2026-12-04T06:32:47.027093+09:00",
+  "attemptedAt": "2026-12-04T06:32:47.027093+09:00",
+  "windowStart": "2026-11-05",
+  "windowEnd": "2026-12-04",
   "status": "ok",
   "errors": [],
   "articles": [
@@ -35,6 +35,21 @@
       "summary": "공시를 인용해 에이스침대의 3분기 매출 감소와 원가 부담에 따른 수익성 악화를 보도했습니다.",
       "evidence": "2026년 3분기 연결 매출 789억원, 전년 동기 대비 1.3% 감소. 영업이익 98억원, 20.1% 감소. 기사 내 공시 인용이며 공시 원문 별도 대조 전입니다.",
       "insight": "에이스침대의 우리 채널 매출·수량·평균단가를 함께 비교하세요. 연결 실적과 판매 데이터는 범위가 달라 직접 대사할 수 없습니다."
+    },
+    {
+      "title": "시몬스, ‘하이파이브 셰어링’으로 환아 지원…대상 제품 판매량 40% 증가",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9mRWtROHI3VC13NFpfakJhbEtVTGluQng2VG9nd0ZyWXdZbUw4MU9Qc2hmN3JBWkowVGJOdlZneURSbUlyTmQtZE80OC11V1JGVVczNWs5bzdpSURXd0FvZXUtVDl5MkFXa0tv?oc=5",
+      "source": "시사오늘",
+      "date": "2026-12-03",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "매출·실적",
+      "score": 3,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "브랜드별 매출·수량 증감과 비교하세요. 회사 전체 실적과 우리 채널 실적의 범위는 다릅니다."
     },
     {
       "title": "시몬스, 침대 판매 연계해 소아질환 환아 돕는다…에디슨 슈퍼싱글 판매량 40% 이상↑",
@@ -162,6 +177,36 @@
       "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
     },
     {
+      "title": "프리미엄 공략, 5년 새 매출 2배+ 된 침대 브랜드 [뉴스Q]",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ZaWpKVFRFRlRxc2xuS01DZ19nMTFqZVVzd2J5LTJ3WjlNa1o0cFRsTzI3QXBJb2tqLWJqNWxwbzdSWXRuNzY5MElfa3B0ejFINXc3MG9JWGZiVEJkZ19PdkVOOVNBU1BwSmc?oc=5",
+      "source": "www.newsq.co.kr",
+      "date": "2026-11-05",
+      "keywords": [
+        "침대"
+      ],
+      "topic": "매출·실적",
+      "score": 3,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "브랜드별 매출·수량 증감과 비교하세요. 회사 전체 실적과 우리 채널 실적의 범위는 다릅니다."
+    },
+    {
+      "title": "시몬스, 지속가능한 나눔문화 ‘하이파이브 셰어링 프로젝트’ 外 NS홈쇼핑·롯데홈쇼핑·코웨이 [유통단신]",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1mOVNDbWM5ei16XzlXWTJrVVFhSDAxOWJtcGx1OGJYOFZZc1l2dTVSWHJOU3JXUUVCaGdEN2hvOURkUHV3TDZGdDFXMFcwemRONkpEYkdGTEZzWXNFNnZKSmpDSQ?oc=5",
+      "source": "쿠키뉴스",
+      "date": "2026-12-02",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "판매 채널",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "채널·쇼핑몰별 매출과 비중 변화를 확인하세요."
+    },
+    {
       "title": "시몬스, 연말 맞아 ‘엔드 오브 이어 프로모션’ 진행…매트리스·프레임·베딩 할인",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAwVzM3SmswV0lOblo0ZnZKWElzTDJ5NHp5OGJrU1JmeVpiQ20ycXlKcC1mYW9HcDE2Zmp5OWxrUE82elUwdzlCeWl6ZklXcnJZZFhPWnBxUVctMEZSdjdmaHVfZnI?oc=5",
       "source": "서울경제TV",
@@ -265,51 +310,6 @@
       "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
       "evidence": "본문·핵심 수치 미검증",
       "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
-    },
-    {
-      "title": "[신제품] 시몬스, 테라스 카페 겨울 신메뉴 3종 출시",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1KQ01KVUVsZ2I2Q3Y5clJOZHU0UFZoTUNVbmh6amFDQjQ3YWxJN2k2dzVQWW9qYkFlWFotZmRlbW9lOFlDYmYyeTBnbnBINEZsZHdlVGMxNkV2REZoRGIybUIyNFBQUjJkcEJ6Q013LTB3MVBi?oc=5",
-      "source": "파이낸셜포스트",
-      "date": "2026-11-13",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "신상품·출시",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
-    },
-    {
-      "title": "씰리침대, 연말 맞아 백화점·판매점서 할인 프로모션 진행",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB6WHJRcGNvZkdXZWRmUy1TTlU4TTBUdGdIREJzMi1MVDQwSUxOU1pUeE51eUpQOU5LeEF3RDE2c0ZyT1BHc0p3QVZNS3BYbTBQX0NEWXg1Z3VXZ2t6cGtGQXV3?oc=5",
-      "source": "이코노미스트",
-      "date": "2026-11-06",
-      "keywords": [
-        "침대"
-      ],
-      "topic": "행사·프로모션",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
-    },
-    {
-      "title": "시몬스·한샘 ‘하이파이브 셰어링 프로젝트’ 진행·‘2026년도 동반성장지수 평가’ 7년 연속 우수등급 획득",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1hN3FGZEEwTm1VdU1GZGdVZTFxUEFUZ0JfSUFDQ2hwZGcwTGd6M1RkbGNFcHZBR3RhN19xZXFNX0JJZXVrRVNSckY0Yy0zdTR4cUJvRUdyREs4YTdScmJRcFNYSlV1SU0?oc=5",
-      "source": "여성소비자신문",
-      "date": "2026-12-02",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "수요·트렌드",
-      "score": 1,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "크기·유형별 매출 비중과 판매수량 추이를 확인하세요."
     }
   ]
 }
