@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T06:32:47.027093+09:00",
-  "attemptedAt": "2026-12-04T06:32:47.027093+09:00",
+  "updatedAt": "2026-12-04T20:02:31.666951+09:00",
+  "attemptedAt": "2026-12-04T20:02:31.666951+09:00",
   "windowStart": "2026-11-05",
   "windowEnd": "2026-12-04",
   "status": "ok",
@@ -35,6 +35,38 @@
       "summary": "공시를 인용해 에이스침대의 3분기 매출 감소와 원가 부담에 따른 수익성 악화를 보도했습니다.",
       "evidence": "2026년 3분기 연결 매출 789억원, 전년 동기 대비 1.3% 감소. 영업이익 98억원, 20.1% 감소. 기사 내 공시 인용이며 공시 원문 별도 대조 전입니다.",
       "insight": "에이스침대의 우리 채널 매출·수량·평균단가를 함께 비교하세요. 연결 실적과 판매 데이터는 범위가 달라 직접 대사할 수 없습니다."
+    },
+    {
+      "title": "시몬스, 신세계百 강남점서 팝업스토어…프리미엄 침대 수요 공략",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE13RENnOUpZR1BOdzRuNUVfc0ZTMzU0dzhBUTE1dmlEV0Q1bVNuaTJFRVZ4c0ZxY28zTlRrR1kzWnZGZVcyeWsydDFGWVBDT210OHVZQkJQMmkwSFFpSXpqbDRLTHpXS1dLbE9GelpiUlljQQ?oc=5",
+      "source": "인더스트리뉴스",
+      "date": "2026-12-04",
+      "keywords": [
+        "침대",
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 3,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "시몬스, 연말 프리미엄 침대 수요 공략…신세계百 강남점 팝업",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE82YlZMN2djdGFrQXlZVTFkLUdRaEY5MkxDeFc1blUzX25ueG9VandCakt5bXV1VEdnRFFveEJyQUljcW04ZVg4ajZXMVlERG1DY2I2RW1n?oc=5",
+      "source": "헤럴드경제",
+      "date": "2026-12-04",
+      "keywords": [
+        "침대",
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 3,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
     },
     {
       "title": "시몬스, ‘하이파이브 셰어링’으로 환아 지원…대상 제품 판매량 40% 증가",
@@ -270,36 +302,6 @@
       "title": "시몬스, 연말 할인 프로모션...매트리스 커버·구스 듀벳 증정",
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5acVNBMFdYWFV5OFlyYjdmSnhMbzZlZExLNjNwM2tGT0x4TEJKcUo1WXJ5U2ItZ05rWGVZendmd2hBWWhIc1M5c3VSVGNFU1l5U3o5N1RSTXVYSmwzVHFqQlJlLWdCUnRDbHJXN1BHWGVsMDBmS0MzamRmdC1RQQ?oc=5",
       "source": "www.thepowernews.co.kr",
-      "date": "2026-12-01",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "행사·프로모션",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
-    },
-    {
-      "title": "할인·사은품·무료배송 한 번에...시몬스, ‘엔드 오브 이어 프로모션’ 혜택은?",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE54aWdRVGljTm5UNGVUaHVseTFWRUhNU3Y3dlF2UDM0a0FuckpZdDd4Y0JDZTc2Q1kxWGo2cURXdTkzYlF0bjBaa3pwUjUtcG1zTFpuLXFWNDJfcEw5MDZ4cno3TDN4R21RZWxXc1hGdHhBMXN6bC1oVTNR?oc=5",
-      "source": "로이슈",
-      "date": "2026-12-01",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "행사·프로모션",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
-    },
-    {
-      "title": "시몬스 매트리스, 연말 프로모션 진행…뷰티레스트 할인 및 사은품 증정까지",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5sejZXMEdLOE1TNnU0bHkzQ0s2Q2E4T3dMMTFkMk5ocWd5Z042Z05NMFdYWG5WaWZhb29FNWxySGtibWt0V0xIQk5Zd001aU03ZF9DT09Pa19lUi1CNnRhQ29MSUhJbWE4VjJLZWFDcU1kMzRt?oc=5",
-      "source": "스포츠월드",
       "date": "2026-12-01",
       "keywords": [
         "시몬스"
