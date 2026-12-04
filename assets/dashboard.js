@@ -106,7 +106,7 @@ function compare(a,b,key){const aa=group(a,key),bb=group(b,key);return [...new S
 function table(headers,rows){return rows.length?`<div class="table"><table><thead><tr>${headers.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')}</tbody></table></div>`:'<div class="empty">선택한 조건의 데이터가 없습니다.</div>';}
 const panel=(title,body)=>`<section class="panel"><h2>${title}</h2>${body}</section>`;
 function kpi(label,value,detail){return `<div class="card"><small>${label}</small><div class="value">${value}</div><div>${detail}</div></div>`;}
-function chart(id,labels,sets,type='bar'){if(!$(id))return;charts.push(new Chart($(id),{type,data:{labels,datasets:sets.map((s,i)=>({label:s.label,data:s.data,backgroundColor:i?'#285ca0':'#a8b9cc',borderColor:i?'#285ca0':'#a8b9cc',borderWidth:2,tension:.15,pointRadius:2}))},options:{animation:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+won(c.parsed.y)+'원'}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>Math.abs(v)>=1e8?(v/1e8).toFixed(1)+'억':Math.abs(v)>=1e4?(v/1e4).toFixed(0)+'만':v}}}}}));}
+function chart(id,labels,sets,type='bar'){if(!$(id))return;charts.push(new Chart($(id),{type,data:{labels,datasets:sets.map((s,i)=>({label:s.label,data:s.data,backgroundColor:i?'#285ca0':'#a8b9cc',borderColor:i?'#285ca0':'#a8b9cc',borderWidth:2,tension:.15,pointRadius:type==='line'?ctx=>ctx.raw===0?5:2:2,pointBackgroundColor:type==='line'?ctx=>ctx.raw===0?'#b43e3e':(i?'#285ca0':'#a8b9cc'):undefined}))},options:{animation:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+won(c.parsed.y)+'원'+(type==='line'&&c.parsed.y===0?' · 0원 집계':'')}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>Math.abs(v)>=1e8?(v/1e8).toFixed(1)+'억':Math.abs(v)>=1e4?(v/1e4).toFixed(0)+'만':v}}}}}));}
 // Calendar-month totals use the selected years and category/channel scope, independently of the daily comparison range.
 function monthlySales(c,key,value){
  const totals=[c.p,c.y].map(year=>{
@@ -282,6 +282,7 @@ function render(){
  const beyond=outsideCoverage(c);
  if(beyond)$('period-info').innerHTML+='<div class="notice warn">선택 기간이 일부 파일의 실제 거래일 범위를 벗어납니다. 미판매와 자료 누락을 구분할 수 없으므로 공통 기간 비교를 권장합니다.</div>';
  ({overview,drivers,products,structure,quality,malls,report,season,price:window.priceAnalysis}[tab]||overview)(c);
+ $('view').insertAdjacentHTML('beforeend',zeroSalesPanel(c,tab==='malls'?{mall:selectedMall}:{}));
  }catch(e){$('error').textContent=e.message;$('view').innerHTML=tab==='season'?seasonModePanel():'';if(tab==='season')bindSeasonMode();setExport([],[]);}
 }
 $('tabs').onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;render();}};
