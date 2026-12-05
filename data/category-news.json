@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T20:02:31.666951+09:00",
-  "attemptedAt": "2026-12-04T20:02:31.666951+09:00",
-  "windowStart": "2026-11-05",
-  "windowEnd": "2026-12-04",
+  "updatedAt": "2026-12-05T12:38:50.625113+09:00",
+  "attemptedAt": "2026-12-05T12:38:50.625113+09:00",
+  "windowStart": "2026-11-06",
+  "windowEnd": "2026-12-05",
   "status": "ok",
   "errors": [],
   "articles": [
@@ -59,6 +59,21 @@
       "date": "2026-12-04",
       "keywords": [
         "침대",
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 3,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "시몬스, 신세계 강남점에 뷰티레스트 팝업···프리미엄 수요 공략",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5GX29jcVpseUdWN1Qzd2JFdHZLWEdVWlpsRTdZd2doX3pnSjh4OFlXbGJvMThKWDh3THpMUVB5SldjOF9CUlRxNGtId1F4VzQzTDdrYlRYV3MxX1VETXhYSTVqczV0S1Uxc0dXcg?oc=5",
+      "source": "스마트비즈",
+      "date": "2026-12-04",
+      "keywords": [
         "시몬스"
       ],
       "topic": "행사·프로모션",
@@ -207,21 +222,6 @@
       "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
       "evidence": "본문·핵심 수치 미검증",
       "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
-    },
-    {
-      "title": "프리미엄 공략, 5년 새 매출 2배+ 된 침대 브랜드 [뉴스Q]",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ZaWpKVFRFRlRxc2xuS01DZ19nMTFqZVVzd2J5LTJ3WjlNa1o0cFRsTzI3QXBJb2tqLWJqNWxwbzdSWXRuNzY5MElfa3B0ejFINXc3MG9JWGZiVEJkZ19PdkVOOVNBU1BwSmc?oc=5",
-      "source": "www.newsq.co.kr",
-      "date": "2026-11-05",
-      "keywords": [
-        "침대"
-      ],
-      "topic": "매출·실적",
-      "score": 3,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "브랜드별 매출·수량 증감과 비교하세요. 회사 전체 실적과 우리 채널 실적의 범위는 다릅니다."
     },
     {
       "title": "시몬스, 지속가능한 나눔문화 ‘하이파이브 셰어링 프로젝트’ 外 NS홈쇼핑·롯데홈쇼핑·코웨이 [유통단신]",
