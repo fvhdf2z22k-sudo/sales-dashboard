@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T12:13:49.637530+09:00",
-  "attemptedAt": "2026-12-06T12:13:49.637530+09:00",
-  "windowStart": "2026-11-07",
-  "windowEnd": "2026-12-06",
+  "updatedAt": "2026-12-07T12:27:12.802698+09:00",
+  "attemptedAt": "2026-12-07T12:27:12.802698+09:00",
+  "windowStart": "2026-11-08",
+  "windowEnd": "2026-12-07",
   "status": "ok",
   "errors": [],
   "articles": [
@@ -240,6 +240,21 @@
       "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
     },
     {
+      "title": "모베, 모션침대 신제품 ‘모노’ 트윈 모션베드 출시",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1IY1Nnc2lkUzZNd09KZUlIQ3pSZHVxaDVNbnJYWDBnalR6RnV3aDZLbTlqOWR6TEFHYlVOYVgydk5ZY2drVzVyUVBQNS1wSWx4MjVwZHRiNm93MWJZOXdZTUhB?oc=5",
+      "source": "스포츠월드",
+      "date": "2026-12-07",
+      "keywords": [
+        "침대"
+      ],
+      "topic": "신상품·출시",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
+    },
+    {
       "title": "시몬스, 지속가능한 나눔문화 ‘하이파이브 셰어링 프로젝트’ 外 NS홈쇼핑·롯데홈쇼핑·코웨이 [유통단신]",
       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1mOVNDbWM5ei16XzlXWTJrVVFhSDAxOWJtcGx1OGJYOFZZc1l2dTVSWHJOU3JXUUVCaGdEN2hvOURkUHV3TDZGdDFXMFcwemRONkpEYkdGTEZzWXNFNnZKSmpDSQ?oc=5",
       "source": "쿠키뉴스",
@@ -288,21 +303,6 @@
       "title": "시몬스, ‘엔드 오브 이어 프로모션’ 진행… 매트리스·침실 가구 할인",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1JUDdtNWc5aWFNSmtDd3pFcGw0ZXZmenZpNkV1RGNfMC0zWk9uVjk4WTRaMENKSHk0YXRfMm45al9tVTJNQ3NvRE1wOW5uQlRmcW15U3N3Ynl0Rm9MdVZGR21WUTYyNlHSAWtBVV95cUxOUTVHNk9aNTNURTgxT0xZZVhuSHhvVEh0VWhDUXlnR2R2dXhlak1MMjlhem0yUHpUcl9qYXJsdmJWYlBTNG1WMVRIX2pHME13RHRWdnpxZF90dkxCOU9ZbEptclh3aVpYZkt1MA?oc=5",
       "source": "핸드메이커",
-      "date": "2026-12-01",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "행사·프로모션",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
-    },
-    {
-      "title": "시몬스, 연말 ‘엔드 오브 이어 프로모션’ 진행...뷰티레스트·뷰티레스트 블랙 할인",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE52T1g5cHBaamRmVVVTdGdHSjBDRTFFYUJYc0lTbEswUFp1YVBrXzZnOGpENjFCM0oycGF5Mzl6dU5TU1BIcTFwdUtrVTRKU242M2F3bXdoTHZPMU0xQjNaanF3a29OYmJOUWljTWJBb0lNc2swWDVlOTVIOA?oc=5",
-      "source": "빅데이터뉴스",
       "date": "2026-12-01",
       "keywords": [
         "시몬스"
