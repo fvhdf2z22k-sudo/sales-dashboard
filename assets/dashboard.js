@@ -550,7 +550,7 @@ function bindInternalPair(){
 }
 
 
-function compactMoney(n){return won(n)+'원';}
+function compactMoney(n){const abs=Math.abs(n),prefix=n<0?'-':'';if(abs>=1e8)return prefix+(abs/1e8).toFixed(2)+'억원';if(abs>=1e4)return prefix+Math.round(abs/1e4).toLocaleString('ko-KR')+'만원';return prefix+won(abs)+'원';}
 function compactSigned(n){return (n>0?'+':'')+compactMoney(n);}
 function categoryDrivers(a,b,key,top){
  const rows=compare(a,b,key),up=rows.filter(r=>r.diff>0).sort((x,y)=>y.diff-x.diff||String(x.key).localeCompare(String(y.key),'ko')),down=rows.filter(r=>r.diff<0).sort((x,y)=>x.diff-y.diff||String(x.key).localeCompare(String(y.key),'ko'));
@@ -569,7 +569,7 @@ function categoryNode(a,b,name,depth,top){
  if(qa>0&&ra>=0&&rb>=0&&(qb>0||rb===0)){
   const vol=(qb-qa)*(ra/qa),price=diff-vol;
   let verdict;if(vol*price<0)verdict='판매량 변화와 평균단가 변화의 영향이 반대 방향(일부 상쇄)';else if(vol===0&&price===0)verdict='매출 변화 없음';else if(Math.abs(vol)>=Math.abs(price)*1.8)verdict=vol>=0?'판매량 증가가 주원인':'판매량 감소가 주원인';else if(Math.abs(price)>=Math.abs(vol)*1.8)verdict=price>=0?'평균단가 상승이 주원인':'평균단가 하락이 주원인';else verdict='판매량과 평균단가 변화가 함께 작용';
-  decomposition={vol,price,diff};const shownDiff=Math.round(diff),shownVol=Math.round(vol),shownPrice=shownDiff-shownVol;lines.push(`${prefix}◈ 매출 분해: ${compactSigned(shownDiff)} = 판매량 변화 ${compactSigned(shownVol)} + 평균단가 변화 ${compactSigned(shownPrice)} → ${verdict} (상품 구성 변화 포함)`);
+  decomposition={vol,price,diff};lines.push(`${prefix}◈ 매출 분해: ${compactSigned(diff)} = 판매량 변화 ${compactSigned(vol)} + 평균단가 변화 ${compactSigned(price)} → ${verdict} (상품 구성 변화 포함)`);
  }else lines.push(`${prefix}◈ 매출 분해: 양년의 유효한 판매수량·매출이 부족하거나 음수 조정액이 있어 해석하지 않음`);
  lines.push(`${prefix}  전체 평균 판매단가: ${reportAveragePrice(ra,rb,qa,qb)}`);
  const ca=structureRanking(a,'brand',5),cb=structureRanking(b,'brand',5);if(ca.share!==null&&cb.share!==null){const d=cb.share-ca.share;lines.push(`${prefix}▣ 집중도: 상위 5개 브랜드 비중 ${ca.share.toFixed(1)}% → ${cb.share.toFixed(1)}% (${d>=0?'+':''}${d.toFixed(1)}%p${d>=3?' · 쏠림 심화':d<=-3?' · 분산':''}; 양수 매출 기준)`);}
@@ -606,7 +606,7 @@ function makeReport(c,options={}){
  if(options.format==='detailed'){const result=makeDetailedReport(c,options),sameName=analyzeSameNames(c,options);const seasonal=seasonReportLines(c,options);if(seasonal.length)result.text+='\n\n'+seasonal.join('\n');if(options.products!==false)result.text=result.text.replace('4. 동일 상품',sameName.text+'\n\n4. 동일 상품');return {...result,sameName};}
  const top=options.top??5,mall=options.mall??'all',details=options.details??true,products=options.products??true;
  const a=mall==='all'?c.a:c.a.filter(r=>r.mall===mall),b=mall==='all'?c.b:c.b.filter(r=>r.mall===mall);
- const lines=['가구·침구 분류별 매출 보고서',`당년 ${c.s} ~ ${c.e} / 전년 ${c.ps} ~ ${c.pe} (${c.label}, 각 ${c.days}일)`,`분석 조건: ${$('channel').selectedOptions[0].text} / ${$('section').value==='all'?'전체 분류':$('section').value} / ${subcategoryLabel()} / ${mall==='all'?'전체 쇼핑몰':mall}`,`브랜드·쇼핑몰 증감별 상위 ${top}개 + 나머지 증감 합계 · 금액은 원 단위 표시`,''],nodes=[];
+ const lines=['가구·침구 분류별 매출 보고서',`당년 ${c.s} ~ ${c.e} / 전년 ${c.ps} ~ ${c.pe} (${c.label}, 각 ${c.days}일)`,`분석 조건: ${$('channel').selectedOptions[0].text} / ${$('section').value==='all'?'전체 분류':$('section').value} / ${subcategoryLabel()} / ${mall==='all'?'전체 쇼핑몰':mall}`,`브랜드·쇼핑몰 증감별 상위 ${top}개 + 나머지 증감 합계 · 금액은 반올림 표시`,''],nodes=[];
  const channels=[...new Set(a.concat(b).map(r=>r.channel))].sort(),ordered=(ra,rb,key)=>compare(ra,rb,key).sort((x,y)=>y.b-x.b||y.a-x.a||String(x.key).localeCompare(String(y.key),'ko'));
  for(const channel of channels){const aa=a.filter(r=>r.channel===channel),bb=b.filter(r=>r.channel===channel);
   for(const mid of ordered(aa,bb,'mid')){
@@ -621,7 +621,7 @@ function makeReport(c,options={}){
   }
  }
  if(!nodes.length)lines.push('선택 조건에 해당하는 데이터가 없습니다.');
- lines.push('※ 해석 기준','• 판매량 단위는 판매수량(개)이며 주문 건수가 아닙니다. 당년만 판매·당년 판매 없음은 선택 기간의 자료 상태이며 신규 출시·단종으로 단정하지 않습니다.','• 증가·감소는 매출 증감액 순서입니다. 미확인 브랜드는 별도 묶음이며 실제 브랜드로 해석하지 않습니다.','• 평균단가 변화에는 상품 구성·옵션·쇼핑몰·할인 변화가 포함됩니다. 가격 변화가 수량 변화를 유발했다고 단정하지 않습니다.','• 매출 분해는 전년 평균단가를 고정한 수량 효과와 나머지 평균단가 효과입니다. 금액은 매출 현황과 동일하게 원 단위로 표시합니다. 분류별 매출 분해는 원 단위 반올림 후 잔액을 평균단가 효과에 배분해 표시 합계를 맞춥니다.','• 집중도는 양수 판매 행 기준입니다. 각 중분류·소분류·세분류는 상위·하위 관계이므로 서로 더하지 않습니다.');
+ lines.push('※ 해석 기준','• 판매량 단위는 판매수량(개)이며 주문 건수가 아닙니다. 당년만 판매·당년 판매 없음은 선택 기간의 자료 상태이며 신규 출시·단종으로 단정하지 않습니다.','• 증가·감소는 매출 증감액 순서입니다. 미확인 브랜드는 별도 묶음이며 실제 브랜드로 해석하지 않습니다.','• 평균단가 변화에는 상품 구성·옵션·쇼핑몰·할인 변화가 포함됩니다. 가격 변화가 수량 변화를 유발했다고 단정하지 않습니다.','• 매출 분해는 전년 평균단가를 고정한 수량 효과와 나머지 평균단가 효과입니다. 만원·억원 반올림으로 표시 합계에 차이가 날 수 있습니다.','• 집중도는 양수 판매 행 기준입니다. 각 중분류·소분류·세분류는 상위·하위 관계이므로 서로 더하지 않습니다.');
  const com=commonRange();if(com.missing.length)lines.push('• 자료 누락: '+com.missing.join(', '));if(outsideCoverage(c))lines.push('• 선택 기간이 일부 파일의 실제 거래일 범위를 벗어납니다. 미판매와 자료 누락을 구분할 수 없습니다.');
  lines.push(c.mode==='weekday'?'• 동일 요일 비교이며 명절·공휴일 차이를 보정하지 않습니다.':'• 동일 날짜 비교이므로 요일·명절 배치 차이를 고려하세요.');
  const detailed=makeDetailedReport(c,options);
