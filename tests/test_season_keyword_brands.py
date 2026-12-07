@@ -21,12 +21,15 @@ with sync_playwright() as p:
  page.evaluate('''()=>{seasonSelection='winter';season({a:data.filter(r=>r.year===2025),b:data.filter(r=>r.year===2026),p:2025,y:2026,s:'2026-10-01',e:'2026-10-01',ps:'2025-10-01',pe:'2025-10-01',label:'테스트'});}''')
  button=page.locator('[data-keyword="구스"]')
  keyword_row=button.locator('xpath=ancestor::tr[1]');cells=keyword_row.locator('td')
- assert cells.count()==8
+ assert cells.count()==9
  assert cells.nth(2).inner_text()=='50.0%' # 210 / 420 including nonseason bedding
  assert cells.nth(4).inner_text()=='35.0%' # 210 / 600 including nonseason bedding
+ assert cells.nth(6).inner_text()=='0.0%'
+ assert page.locator('[data-keyword="극세사"]').locator('xpath=ancestor::tr[1]').locator('td').nth(6).inner_text()=='+133.3%'
+ assert 'YoY 증감률' in keyword_row.locator('xpath=ancestor::table[1]').inner_text()
  assert '2025년 침구 거래액 대비 비중' in keyword_row.locator('xpath=ancestor::table[1]').inner_text()
  button.click();detail=page.locator('.season-keyword-detail');assert detail.count()==1
- assert detail.locator('td').first.get_attribute('colspan')=='8'
+ assert detail.locator('td').first.get_attribute('colspan')=='9'
  tables=detail.locator('table');assert tables.count()==2
  for table,brand in [(tables.nth(0),'브랜드1'),(tables.nth(1),'브랜드6')]:
   assert table.locator('tbody tr').count()==5
@@ -39,8 +42,12 @@ with sync_playwright() as p:
  # Negative adjustment remains in denominator; nonpositive totals have no percentage.
  result=page.evaluate('''()=>{const base={name:'구스',brand:'브랜드',rev:60};return {negative:seasonKeywordBrands([base,{...base,brand:'조정',rev:-10}],[],'구스',2025,2026),zero:seasonKeywordBrands([base,{...base,rev:-60}],[],'구스',2025,2026),escaped:seasonKeywordBrands([{...base,brand:'<img src=x>'}],[],'구스',2025,2026)};}''')
  assert '120.0%' in result['negative'];assert '<img src=x>' not in result['escaped'];assert '&lt;img' in result['escaped'];assert '—' in result['zero']
+ for multiplier,expected in [(0.5,'-50.0%'),(0,'-100.0%')]:
+  page.evaluate("""m=>{season({a:data.filter(r=>r.year===2025),b:data.filter(r=>r.year===2026).map(r=>({...r,rev:r.rev*m})),p:2025,y:2026,s:'2026-10-01',e:'2026-10-01',ps:'2025-10-01',pe:'2025-10-01',label:'테스트'});}""",multiplier)
+  assert page.locator('[data-keyword="구스"]').locator('xpath=ancestor::tr[1]').locator('td').nth(6).inner_text()==expected
  page.evaluate('''()=>{data=[];season({a:[],b:[],p:2025,y:2026,s:'2026-10-01',e:'2026-10-01',ps:'2025-10-01',pe:'2025-10-01',label:'테스트'});}''')
  empty=page.locator('[data-keyword="구스"]').locator('xpath=ancestor::tr[1]').locator('td')
  assert empty.nth(2).inner_text()=='—' and empty.nth(4).inner_text()=='—'
+ assert empty.nth(6).inner_text()=='비교 기준 없음'
  assert not errors,errors;browser.close()
 print('PASS independent yearly TOP5, full-keyword denominator, open/close/switch, empty keyword, adjustments and escaping')
