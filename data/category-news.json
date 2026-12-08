@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T12:27:12.802698+09:00",
-  "attemptedAt": "2026-12-07T12:27:12.802698+09:00",
-  "windowStart": "2026-11-08",
-  "windowEnd": "2026-12-07",
+  "updatedAt": "2026-12-08T16:40:37.786769+09:00",
+  "attemptedAt": "2026-12-08T16:40:37.786769+09:00",
+  "windowStart": "2026-11-09",
+  "windowEnd": "2026-12-08",
   "status": "ok",
   "errors": [],
   "articles": [
@@ -35,6 +35,36 @@
       "summary": "공시를 인용해 에이스침대의 3분기 매출 감소와 원가 부담에 따른 수익성 악화를 보도했습니다.",
       "evidence": "2026년 3분기 연결 매출 789억원, 전년 동기 대비 1.3% 감소. 영업이익 98억원, 20.1% 감소. 기사 내 공시 인용이며 공시 원문 별도 대조 전입니다.",
       "insight": "에이스침대의 우리 채널 매출·수량·평균단가를 함께 비교하세요. 연결 실적과 판매 데이터는 범위가 달라 직접 대사할 수 없습니다."
+    },
+    {
+      "title": "한샘, 영유아 분리수면 수요 겨냥…저상형 범퍼침대 출시",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE40ak1HR0FXaks1SjVkRGJlSTRCbXFTSExLeW01WXJmSXBOaEUzYUxzeWVjNUFKLTQtdDJ6ZVk0d0lfdy1pM3d2dzlpMzdsUVo3M2djZG5Eb0tQeWhtZnRKaUNfSl8?oc=5",
+      "source": "서울경제TV",
+      "date": "2026-12-07",
+      "keywords": [
+        "침대"
+      ],
+      "topic": "신상품·출시",
+      "score": 3,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
+    },
+    {
+      "title": "한샘, 영유아 분리수면 수요 공략···성장에 맞춰 바꿔 쓰는 침대 출시",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBlcGtTcEkwUkVTX19yYVJkckJkWkdObGx0aWJBYjVpcGk2MmgycEtic1l1d3hjTlFNeDRMX3dlaHZGZG1TM0cwbHloWG9wWTdaTm8xSFlpTVNvano5X0dvTXZBRks0ZnJB0gFsQVVfeXFMTUJKa0VmRWFkUW5ZakRQeC1xZV82TVo0aTdNaF85X3RFRXpQUVBsY3BueHB1S24wcFNHVXJDOHBYczVNUDZ0SkVvMGVXQ0JoX3MyYmN1WVNMR3NiQzk1VFlRZzZ4Z1JFa0NGVWdp?oc=5",
+      "source": "직썰",
+      "date": "2026-12-07",
+      "keywords": [
+        "침대"
+      ],
+      "topic": "신상품·출시",
+      "score": 3,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
     },
     {
       "title": "시몬스, 신세계百 강남점서 팝업스토어…프리미엄 침대 수요 공략",
@@ -255,6 +285,21 @@
       "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
     },
     {
+      "title": "안정호 시몬스 대표, '가격 동결' 1년 만에 전 제품 최대 10% 인상…영업익은 23% 감소",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBiU3ZUNE9DV3lOelRxQWRsWHM4WmVMbWFQb3FHbnBud25qa3dKSEZOS3NQZDMxdV9aNFV1Q1ZrQm5pODlIUFJ4UUxmbTVQUzhGUE9tUmxGeGw1Qm4teGFIOTREbjMtRnpZZ19n0gFrQVVfeXFMUGJTdlQ0T0NXeU56VHFBZGxYczhaZUxtYVBvcUducG53bmprd0pIRk5Lc1BkMzF1X1o0VXVDVmtCbmk4OUhQUnhRTGZtNVBTOEZQT21SbEZ4bDVCbi14YUg5NERuMy1GellnX2c?oc=5",
+      "source": "CEO저널",
+      "date": "2026-12-07",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "가격·경쟁",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "평균판매단가와 판매수량을 함께 비교하세요. 단가 변화에는 상품 구성 효과도 포함됩니다."
+    },
+    {
       "title": "시몬스, 지속가능한 나눔문화 ‘하이파이브 셰어링 프로젝트’ 外 NS홈쇼핑·롯데홈쇼핑·코웨이 [유통단신]",
       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1mOVNDbWM5ei16XzlXWTJrVVFhSDAxOWJtcGx1OGJYOFZZc1l2dTVSWHJOU3JXUUVCaGdEN2hvOURkUHV3TDZGdDFXMFcwemRONkpEYkdGTEZzWXNFNnZKSmpDSQ?oc=5",
       "source": "쿠키뉴스",
@@ -268,51 +313,6 @@
       "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
       "evidence": "본문·핵심 수치 미검증",
       "insight": "채널·쇼핑몰별 매출과 비중 변화를 확인하세요."
-    },
-    {
-      "title": "시몬스, 연말 맞아 ‘엔드 오브 이어 프로모션’ 진행…매트리스·프레임·베딩 할인",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAwVzM3SmswV0lOblo0ZnZKWElzTDJ5NHp5OGJrU1JmeVpiQ20ycXlKcC1mYW9HcDE2Zmp5OWxrUE82elUwdzlCeWl6ZklXcnJZZFhPWnBxUVctMEZSdjdmaHVfZnI?oc=5",
-      "source": "서울경제TV",
-      "date": "2026-12-01",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "행사·프로모션",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
-    },
-    {
-      "title": "시몬스, ‘엔드 오브 이어’ 프로모션 ··· “매트리스 2개+프레임 사면 추가 할인”",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1GSVR4ZkxERzREQ0dZMDBDMHFDeWdvbGd3VU12U2o5R2lSN2ZRMUEtV1B6cTRISFZiWHJ2elRWT3FwMkxOOF9tdURhRUdhSEV0ZDRORUlyRXVyRDBsc0M1eExoeV96MDNnX2gwRA?oc=5",
-      "source": "데이터넷",
-      "date": "2026-12-01",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "행사·프로모션",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
-    },
-    {
-      "title": "시몬스, ‘엔드 오브 이어 프로모션’ 진행… 매트리스·침실 가구 할인",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1JUDdtNWc5aWFNSmtDd3pFcGw0ZXZmenZpNkV1RGNfMC0zWk9uVjk4WTRaMENKSHk0YXRfMm45al9tVTJNQ3NvRE1wOW5uQlRmcW15U3N3Ynl0Rm9MdVZGR21WUTYyNlHSAWtBVV95cUxOUTVHNk9aNTNURTgxT0xZZVhuSHhvVEh0VWhDUXlnR2R2dXhlak1MMjlhem0yUHpUcl9qYXJsdmJWYlBTNG1WMVRIX2pHME13RHRWdnpxZF90dkxCOU9ZbEptclh3aVpYZkt1MA?oc=5",
-      "source": "핸드메이커",
-      "date": "2026-12-01",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "행사·프로모션",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
     }
   ]
 }
