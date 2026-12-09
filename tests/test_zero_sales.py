@@ -21,8 +21,8 @@ with sync_playwright() as p:
   entries=page.evaluate('zeroSalesDays(context())');assert len(entries)==4
   assert all(x['rev']==0 for x in entries);assert {x['date'] for x in entries}=={'2025-11-27','2025-11-28','2026-11-27','2026-11-28'}
   assert page.evaluate('[lastContext.ra,lastContext.rb,data.length]')==[300,300,8]
-  assert page.evaluate("Chart.getChart(document.getElementById('daily')).data.datasets[1].data")==[100,0,0,200]
-  assert page.evaluate("Chart.getChart(document.getElementById('daily')).config.data.datasets[1].pointRadius({raw:0})")==5
+  assert page.evaluate("Chart.getChart(document.getElementById('overview-monthly')).data.datasets[1].data")==[300]
+  assert page.evaluate("Chart.getChart(document.getElementById('overview-monthly')).config.data.datasets[1].pointRadius({raw:0})")==5
   outside=page.evaluate("zeroSalesDays({...context(),s:'2026-11-30',e:'2026-11-30',b:[]})")
   assert any(x['date']=='2026-11-30' and '보유 기간 밖' in x['status'] for x in outside)
   page.locator('[data-tab="malls"]').click();page.select_option('#mall-select','몰');assert page.locator('#zero-sales-days').count()==1

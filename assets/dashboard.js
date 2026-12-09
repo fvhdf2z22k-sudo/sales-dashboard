@@ -125,17 +125,27 @@ function monthlySalesPanel(id,c,name,series){
  return panel(esc(name)+' · 전년/금년 월별 매출 비교',`<p>${c.p}년 / ${c.y}년 · 1~12월 실제 판매월 기준</p><small>상단 채널·중분류·소분류와 선택 항목을 반영합니다. 시작일·종료일 및 동일 요일/날짜 비교와 독립적인 연간 집계입니다. 자료가 없는 월은 —로 표시하며 선을 연결하지 않습니다. 일부 날짜만 업로드된 월은 해당 자료만 합산하므로 월 전체 실적과 다를 수 있습니다. 음수 조정액도 포함합니다.</small>${hasData?`<div class="chart"><canvas id="${id}" role="img" aria-label="${esc(name)} ${c.p}년 ${c.y}년 월별 매출 비교"></canvas></div>`:'<div class="empty">선택한 조건의 월별 매출 자료가 없습니다.</div>'}<details><summary>월별 매출 수치 보기</summary>${table(['월',c.p+'년 매출',c.y+'년 매출'],series.labels.map((label,i)=>[label,...series.sets.map(s=>s.data[i]===null?'—':won(s.data[i])+'원')]))}</details>`);
 }
 function setExport(headers,rows){exportHeaders=headers;exportRows=rows;}
+function overviewMonthlySales(c){
+ const monthIndex=(date,year)=>(Number(date.slice(0,4))-year)*12+Number(date.slice(5,7))-1;
+ const periods=[[c.ps,c.pe,c.p,c.a],[c.s,c.e,c.y,c.b]],months=new Set();
+ const series=periods.map(([start,end,year,rows])=>{
+  const values=new Map();for(let m=monthIndex(start,year);m<=monthIndex(end,year);m++){months.add(m);values.set(m,0);}
+  for(const r of rows){const m=monthIndex(r.date,year);values.set(m,(values.get(m)||0)+r.rev);}
+  return values;
+ });
+ const keys=[...months].sort((a,b)=>a-b),labels=keys.map(m=>(m<0?'이전해 ':m>=12?'다음해 ':'')+((m%12+12)%12+1)+'월');
+ return {labels,sets:series.map((s,i)=>({label:String(i?c.y:c.p),data:keys.map(m=>s.has(m)?s.get(m):null)}))};
+}
 function overview(c){
  const d=c.rb-c.ra,avgA=c.qa>0?c.ra/c.qa:null,avgB=c.qb>0?c.rb/c.qb:null;
  const decomp=avgA!==null&&avgB!==null?{vol:(c.qb-c.qa)*avgA,price:(avgB-avgA)*c.qb}:null;
- const ch=compare(c.a,c.b,'channel'),cats=compare(c.a,c.b,'mid');
+ const ch=compare(c.a,c.b,'channel'),cats=compare(c.a,c.b,'mid'),monthly=overviewMonthlySales(c);
  const rr=r=>[esc(r.key==='danawa'?'다나와':r.key==='enuri'?'에누리':r.key),won(r.a),won(r.b),`<span class="${cls(r.diff)}">${signed(r.diff)}</span>`,percent(ratio(r.a,r.b)),won(r.qa)+' → '+won(r.qb)];
  $('view').innerHTML=`<div class="cards">${kpi(c.y+'년 매출',won(c.rb)+'원',`<span class="${cls(d)}">${percent(ratio(c.ra,c.rb))} · ${signed(d)}원</span>`)}${kpi(c.p+'년 동기간 매출',won(c.ra)+'원',c.ps+' ~ '+c.pe)}${kpi('판매수량',won(c.qb)+'개',`${won(c.qa)}개 → ${won(c.qb)}개 · ${percent(ratio(c.qa,c.qb))}`)}${kpi('평균 판매단가',won(avgB)+'원',`${won(avgA)}원 → ${won(avgB)}원`)}</div>`+
  panel('매출 변화 요약',`<div class="notice">${c.label} ${c.days}일 기준, 매출은 ${d>=0?'증가':'감소'}했습니다. 전년 대비 <b>${signed(d)}원 (${percent(ratio(c.ra,c.rb))})</b>입니다.</div>${decomp?`<p>매출 증감 ${signed(d)}원 = 판매량 변화 ${signed(decomp.vol)}원 + 평균단가 변화 ${signed(decomp.price)}원</p><small>전년 평균단가를 고정한 판매량 효과 + 당년 판매량 기준 평균단가 효과입니다. 평균단가 효과에는 상품 구성 변화가 포함되며, 가격 인상·인하의 직접적인 증거가 아닙니다.</small>`:'<p>양년 판매수량이 양수일 때 매출 변화를 분해합니다.</p>'}`)+
- `<div class="grid">${panel('일별 매출 ('+c.label+' 비교)','<div class="chart"><canvas id="daily"></canvas></div>')}${panel('카테고리별 매출','<div class="chart"><canvas id="cats"></canvas></div>')}</div>`+
+ `<div class="grid">${panel('월별 매출 ('+c.label+' · 선택 기간)',`<small>상단 채널·분류·기간을 적용해 실제 판매월별로 합산합니다. 월 일부만 선택하면 해당 일자만 포함합니다. 동일 요일 비교의 양년 시작·종료일 차이는 유지하며, 월별 합계는 위 매출 합계와 같습니다.</small><div class="chart"><canvas id="overview-monthly" role="img" aria-label="선택 기간 전년 당년 월별 매출 비교"></canvas></div>`)}${panel('카테고리별 매출','<div class="chart"><canvas id="cats"></canvas></div>')}</div>`+
  panel('채널별 실적',table(['채널',c.p+'년 매출',c.y+'년 매출','증감액','증감률','판매수량'],ch.map(rr)))+panel('카테고리별 실적',table(['중분류',c.p+'년 매출',c.y+'년 매출','증감액','증감률','판매수량'],cats.map(rr)));
- const labels=[],a=[],b=[];for(let t=Date.parse(c.s);t<=Date.parse(c.e);t+=86400000){const dt=new Date(t).toISOString().slice(0,10),pd=shiftDate(c.ps,(t-Date.parse(c.s))/DAY_MS);labels.push(dt.slice(5)+' ↔ '+pd.slice(5));a.push(sum(c.a.filter(r=>r.date===pd)));b.push(sum(c.b.filter(r=>r.date===dt)));}
- chart('daily',labels,[{label:String(c.p),data:a},{label:String(c.y),data:b}],'line');chart('cats',cats.map(r=>r.key),[{label:String(c.p),data:cats.map(r=>r.a)},{label:String(c.y),data:cats.map(r=>r.b)}]);
+ chart('overview-monthly',monthly.labels,monthly.sets,'line');chart('cats',cats.map(r=>r.key),[{label:String(c.p),data:cats.map(r=>r.a)},{label:String(c.y),data:cats.map(r=>r.b)}]);
  setExport(['중분류',c.p+'년 매출',c.y+'년 매출','증감액','전년수량','당년수량'],cats.map(r=>[r.key,r.a,r.b,r.diff,r.qa,r.qb]));
 }
 let driverKey='sub',driverOrder='down';
