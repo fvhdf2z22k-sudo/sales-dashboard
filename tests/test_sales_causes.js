@@ -1,0 +1,17 @@
+const assert=require('assert'),D=require('../assets/sales-causes.js');
+const row=(mall,rev,qty=1,extra={})=>({channel:'danawa',mall,rev,qty,brand:'A',pid:'1',productKey:'p',...extra});
+const a=[row('X',100),row('Y',100)],b=[row('Y',120)];
+let compare=D.compare(a,b,'brand'),total=D.aggregate(a,b),parts=D.contribution(compare);
+assert.equal(total.diff,-80);assert.equal(parts.gain-parts.loss,total.diff);assert.equal(total.volume+total.price,total.diff);
+let p={...compare[0],sample:a[0]},out=D.outlets(p);assert.equal(out.priorCount,2);assert.equal(out.currentCount,1);assert.equal(out.lost.length,1);assert.equal(out.signal,'특정 판매처 감소 집중');
+compare=D.compare(a,[row('X',50),row('Y',60)],'brand');assert.equal(D.outlets(compare[0]).signal,'여러 판매처 동반 감소');
+const noCode=D.outlets({...compare[0],sample:{...a[0],pid:'0'}});assert.equal(noCode.reliable,false);assert.equal(noCode.priorCount,null);
+const more=D.compare([row('X',100),row('X',-10),row('X',20,1,{brand:'B'})],[row('Y',40),row('X',50,1,{brand:'C'})],'brand');assert.equal(D.contribution(more).gain-D.contribution(more).loss,-20);
+const aa=[row('X',100,1,{date:'2025-01-02'}),row('Y',30,1,{date:'2025-01-02'}),row('X',50,1,{date:'2025-01-03'})];
+const bb=[row('X',40,1,{date:'2026-01-01'}),row('Y',70,1,{date:'2026-01-01'}),row('X',60,1,{date:'2026-01-02'})];
+const orig=JSON.stringify([aa,bb]);const event={channel:'danawa',mall:'X',date:'2025-01-02'};const s=D.sensitivity(aa,bb,[event,event],'2025-01-02','2026-01-01');
+assert.equal(s.eventCount,1);assert.equal(s.removedA,100);assert.equal(s.removedB,40);assert.equal(s.original.ra,180);assert.equal(s.original.rb,170);assert.equal(s.paired.ra,80);assert.equal(s.paired.rb,130);assert.equal(s.priorOnly.ra,80);assert.equal(s.priorOnly.rb,170);assert.equal(JSON.stringify([aa,bb]),orig);
+assert.equal(D.sensitivity(aa,bb,[],'2025-01-02','2026-01-01').paired.diff,-10);
+const channels=D.compare([row('X',100)],[row('X',50,1,{channel:'enuri'})],D.mallKey);assert.equal(channels.length,2);
+assert.equal(D.aggregate([],[]).volume,null);
+console.log('PASS contribution/decomposition reconciliation, negative adjustments, code reliability, observed outlets vs causal claims, channels, paired/prior-only sensitivity, duplicate events and immutable inputs');
