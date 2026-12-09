@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T16:40:37.786769+09:00",
-  "attemptedAt": "2026-12-08T16:40:37.786769+09:00",
-  "windowStart": "2026-11-09",
-  "windowEnd": "2026-12-08",
+  "updatedAt": "2026-12-09T15:44:12.912332+09:00",
+  "attemptedAt": "2026-12-09T15:44:12.912332+09:00",
+  "windowStart": "2026-11-10",
+  "windowEnd": "2026-12-09",
   "status": "ok",
   "errors": [],
   "articles": [
@@ -270,6 +270,36 @@
       "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
     },
     {
+      "title": "연말 침실 새 단장 기회…시몬스, 연말 할인 행사 진행…매트리스·프레임 동시 구매 시 추가 할인",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1EOWJ4Z1dWR2dCdDV1Rl9WbHJQMnVHOU5QYVJnLUk2ZnQ2RVF2eFo2VzAyVWFYczNyN1k5UHJESFpITHFTc1dtQ1kwQ3dRcUthV1doTDRfTlNCZw?oc=5",
+      "source": "한국경제",
+      "date": "2026-12-08",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "시몬스, 연말 ‘엔드 오브 이어 프로모션’ 진행…할인·사은품 혜택 제공",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBlbWxUdGdyYVlwM01mbzBCWDZySXByMXlEU3VYTjdSWWJLdUx2dmJjU3loR3MtbUtUQ2ZJeW1rampVNHp4QlhVNlpYTXZFc0I2bXpLT2NxQkJuZHlMdjc1RDBsWld1VHFuN3F4cA?oc=5",
+      "source": "경상일보",
+      "date": "2026-12-08",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
       "title": "모베, 모션침대 신제품 ‘모노’ 트윈 모션베드 출시",
       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1IY1Nnc2lkUzZNd09KZUlIQ3pSZHVxaDVNbnJYWDBnalR6RnV3aDZLbTlqOWR6TEFHYlVOYVgydk5ZY2drVzVyUVBQNS1wSWx4MjVwZHRiNm93MWJZOXdZTUhB?oc=5",
       "source": "스포츠월드",
@@ -283,36 +313,6 @@
       "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
       "evidence": "본문·핵심 수치 미검증",
       "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
-    },
-    {
-      "title": "안정호 시몬스 대표, '가격 동결' 1년 만에 전 제품 최대 10% 인상…영업익은 23% 감소",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBiU3ZUNE9DV3lOelRxQWRsWHM4WmVMbWFQb3FHbnBud25qa3dKSEZOS3NQZDMxdV9aNFV1Q1ZrQm5pODlIUFJ4UUxmbTVQUzhGUE9tUmxGeGw1Qm4teGFIOTREbjMtRnpZZ19n0gFrQVVfeXFMUGJTdlQ0T0NXeU56VHFBZGxYczhaZUxtYVBvcUducG53bmprd0pIRk5Lc1BkMzF1X1o0VXVDVmtCbmk4OUhQUnhRTGZtNVBTOEZQT21SbEZ4bDVCbi14YUg5NERuMy1GellnX2c?oc=5",
-      "source": "CEO저널",
-      "date": "2026-12-07",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "가격·경쟁",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "평균판매단가와 판매수량을 함께 비교하세요. 단가 변화에는 상품 구성 효과도 포함됩니다."
-    },
-    {
-      "title": "시몬스, 지속가능한 나눔문화 ‘하이파이브 셰어링 프로젝트’ 外 NS홈쇼핑·롯데홈쇼핑·코웨이 [유통단신]",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1mOVNDbWM5ei16XzlXWTJrVVFhSDAxOWJtcGx1OGJYOFZZc1l2dTVSWHJOU3JXUUVCaGdEN2hvOURkUHV3TDZGdDFXMFcwemRONkpEYkdGTEZzWXNFNnZKSmpDSQ?oc=5",
-      "source": "쿠키뉴스",
-      "date": "2026-12-02",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "판매 채널",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "채널·쇼핑몰별 매출과 비중 변화를 확인하세요."
     }
   ]
 }
