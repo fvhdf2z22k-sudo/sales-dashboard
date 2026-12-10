@@ -38,13 +38,22 @@ function validateRows(rows){if(!Array.isArray(rows)||rows.length>200000)throw Er
 function saveData(){if(!IS_EDITOR){$('error').textContent='공개 자료는 GitHub 저장소 소유자만 변경할 수 있습니다.';return false;}draftDirty=true;try{localStorage.setItem(DRAFT_KEY,JSON.stringify({dirty:true,payload:currentPayload()}));updatePublicStatus('이 브라우저의 편집 초안입니다. 아직 공개 자료에 반영되지 않았습니다.');return true;}catch(e){$('error').textContent='초안 저장 공간이 부족합니다. 공개 자료용 JSON을 내려받아 보관하세요.';return false;}}
 function selectedSubcategory(){const value=$('subcategory').value;return value==='all'?null:JSON.parse(value);}
 function subcategoryLabel(){return $('subcategory').selectedOptions[0]?.text||'전체 소분류';}
+function detailcategoryLabel(){return $('detailcategory').selectedOptions[0]?.text||'전체 세분류';}
+function updateDetailcategories(){
+ const old=$('detailcategory').value,sub=selectedSubcategory();
+ const rows=data.filter(r=>($('channel').value==='all'||r.channel===$('channel').value)&&($('section').value==='all'||r.mid===$('section').value)&&(!sub||r.mid===sub[0]&&r.sub===sub[1]));
+ const values=[...new Set(rows.map(r=>JSON.stringify(window.SalesHierarchy.path(r))))].sort((a,b)=>a.localeCompare(b,'ko'));
+ $('detailcategory').innerHTML='<option value="all">전체 세분류</option>'+values.map(v=>`<option value="${esc(v)}">${esc(JSON.parse(v).slice(sub?2:0).join(' / '))}</option>`).join('');
+ if(values.includes(old))$('detailcategory').value=old;
+}
 function updateSubcategories(){
  const old=$('subcategory').value,rows=data.filter(r=>($('channel').value==='all'||r.channel===$('channel').value)&&($('section').value==='all'||r.mid===$('section').value));
  const values=[...new Set(rows.map(r=>JSON.stringify([r.mid,r.sub])))].sort((a,b)=>a.localeCompare(b,'ko'));
  $('subcategory').innerHTML='<option value="all">전체 소분류</option>'+values.map(v=>{const [mid,sub]=JSON.parse(v);return `<option value="${esc(v)}">${esc($('section').value==='all'?mid+' / '+sub:sub)}</option>`;}).join('');
  if(values.includes(old))$('subcategory').value=old;
+ updateDetailcategories();
 }
-function filteredBase(ignoreSub=false){const sub=ignoreSub?null:selectedSubcategory();return data.filter(r=>($('channel').value==='all'||r.channel===$('channel').value)&&($('section').value==='all'||r.mid===$('section').value)&&(!sub||r.mid===sub[0]&&r.sub===sub[1]));}
+function filteredBase(ignoreSub=false){const sub=ignoreSub?null:selectedSubcategory();return data.filter(r=>($('channel').value==='all'||r.channel===$('channel').value)&&($('section').value==='all'||r.mid===$('section').value)&&(!sub||r.mid===sub[0]&&r.sub===sub[1])&&(ignoreSub||$('detailcategory').value==='all'||JSON.stringify(window.SalesHierarchy.path(r))===$('detailcategory').value));}
 function setupSelectors(){
  const years=[...new Set(data.map(r=>r.year))].sort((a,b)=>b-a);if(!years.length){const year=new Date().getFullYear();years.push(year,year-1);}for(const id of ['current','previous'])$(id).innerHTML=years.map(y=>`<option>${y}</option>`).join('');
  $('current').value=years[0];$('previous').value=years[1]??years[0];
@@ -327,7 +336,7 @@ function render(){
  charts.forEach(c=>c.destroy());charts=[];$('error').textContent='';
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
  try{if(tab==='news'){window.categoryNews();return;}if(!data.length&&tab!=='internal'&&tab!=='upload'){renderWebWelcome();return;}if(tab==='internal'){$('period-info').innerHTML='<div class="notice">카테현황은 여기 입력한 내부 자료끼리만 비교합니다. XLS 파일의 실적·금액은 사용하지 않으며, 상단 파일 분석용 필터도 적용되지 않습니다. 이 화면에서 조회 자료와 비교 자료를 선택하세요.</div>';internalView();return;}if(tab==='upload'){$('period-info').innerHTML='';manage();return;}if(tab==='season'&&seasonPeriodMode==='single'){seasonSingleView();return;}const c=context();lastContext=c;const com=commonRange();const outside=c.base.filter(r=>(r.year===c.p||r.year===c.y)&&!(r.year===c.p?r.date>=c.ps&&r.date<=c.pe:r.date>=c.s&&r.date<=c.e));
- $('period-info').innerHTML=`<div class="notice"><b>${c.y}년 ${c.s.slice(5)} ~ ${c.e.slice(5)} ↔ ${c.p}년 ${c.ps.slice(5)} ~ ${c.pe.slice(5)}</b> · ${c.label} · 각 ${c.days}일 누적 · ${esc($('channel').selectedOptions[0].text)} · ${esc($('section').value==='all'?'전체 분류':$('section').value)} · ${esc(subcategoryLabel())}<br><small>선택 기간 밖 ${outside.length.toLocaleString()}행, ${won(sum(outside))}원은 제외했습니다. 자세한 내역은 데이터 검증에서 확인하세요.</small></div>`;
+ $('period-info').innerHTML=`<div class="notice"><b>${c.y}년 ${c.s.slice(5)} ~ ${c.e.slice(5)} ↔ ${c.p}년 ${c.ps.slice(5)} ~ ${c.pe.slice(5)}</b> · ${c.label} · 각 ${c.days}일 누적 · ${esc($('channel').selectedOptions[0].text)} · ${esc($('section').value==='all'?'전체 분류':$('section').value)} · ${esc(subcategoryLabel())} · ${esc(detailcategoryLabel())}<br><small>선택 기간 밖 ${outside.length.toLocaleString()}행, ${won(sum(outside))}원은 제외했습니다. 자세한 내역은 데이터 검증에서 확인하세요.</small></div>`;
  if(com.missing.length)$('period-info').innerHTML+='<div class="notice warn">채널·연도 자료 누락: '+esc(com.missing.join(', '))+'. 합산 비교가 불완전할 수 있습니다.</div>';
  const beyond=outsideCoverage(c);
  if(beyond)$('period-info').innerHTML+='<div class="notice warn">선택 기간이 일부 파일의 실제 거래일 범위를 벗어납니다. 미판매와 자료 누락을 구분할 수 없으므로 공통 기간 비교를 권장합니다.</div>';
@@ -338,7 +347,8 @@ function render(){
 $('tabs').onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;render();}};
 for(const id of ['channel','section'])$(id).onchange=()=>{updateSubcategories();resetRange();};
 for(const id of ['current','previous'])$(id).onchange=resetRange;
-$('subcategory').onchange=render;
+$('subcategory').onchange=()=>{updateDetailcategories();render();};
+$('detailcategory').onchange=render;
 $('comparison').onchange=render;
 for(const id of ['start','end'])$(id).onchange=render;$('reset').onclick=resetRange;
 $('csv').onclick=()=>{if(!exportHeaders.length){$('error').textContent='이 화면에는 내보낼 표가 없습니다. 분석 화면에서 내려받아 주세요.';return;}const cell=x=>'"'+String(x??'').replace(/^[=+@\t\r]/,"'").replace(/^-([^\d])/ ,"'-$1").replace(/"/g,'""')+'"';const snap=internalSnapshots.find(s=>s.id===internalCurrent);download(tab==='season'&&seasonPeriodMode==='single'?'시즌상품_'+seasonSingle.start+'_'+seasonSingle.end+'.csv':tab==='internal'&&snap?'카테현황_'+snap.channel+'_'+snap.start+'_'+snap.end+'.csv':'가구침구_'+tab+'_'+$('comparison').value+'_'+$('start').value+'_'+$('end').value+'.csv','\ufeff'+[exportHeaders,...exportRows].map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8');};
@@ -411,7 +421,7 @@ function makeDetailedReport(c,options){
  const ra=sum(a),rb=sum(b),qa=sum(a,'qty'),qb=sum(b,'qty'),delta=rb-ra;
  const lines=[],section=name=>lines.push('\n'+name+'\n'+'─'.repeat(38));
  lines.push('가구·침구 매출 분석 보고서');
- lines.push(`분석 범위: ${$('channel').selectedOptions[0].text} / ${$('section').value==='all'?'전체 분류':$('section').value} / ${subcategoryLabel()} / ${mall==='all'?'전체 쇼핑몰':mall}`);
+ lines.push(`분석 범위: ${$('channel').selectedOptions[0].text} / ${$('section').value==='all'?'전체 분류':$('section').value} / ${subcategoryLabel()} / ${detailcategoryLabel()} / ${mall==='all'?'전체 쇼핑몰':mall}`);
  lines.push(`당년: ${c.s} ~ ${c.e} / 전년: ${c.ps} ~ ${c.pe} (${c.label}, 각 ${c.days}일)`);
  lines.push(`표시 기준: 증감별 상위 ${top}개 / 동일 상품은 양년 수량 각각 ${minQty}개 이상·매출 양수`);
  section('1. 전체 실적');
@@ -656,7 +666,7 @@ function makeReport(c,options={}){
  if(options.format==='detailed'){const result=makeDetailedReport(c,options),sameName=analyzeSameNames(c,options);const seasonal=seasonReportLines(c,options);if(seasonal.length)result.text+='\n\n'+seasonal.join('\n');if(options.products!==false)result.text=result.text.replace('4. 동일 상품',sameName.text+'\n\n4. 동일 상품');return {...result,sameName};}
  const top=options.top??5,mall=options.mall??'all',details=options.details??true,products=options.products??true;
  const a=mall==='all'?c.a:c.a.filter(r=>r.mall===mall),b=mall==='all'?c.b:c.b.filter(r=>r.mall===mall);
- const lines=['가구·침구 분류별 매출 보고서',`당년 ${c.s} ~ ${c.e} / 전년 ${c.ps} ~ ${c.pe} (${c.label}, 각 ${c.days}일)`,`분석 조건: ${$('channel').selectedOptions[0].text} / ${$('section').value==='all'?'전체 분류':$('section').value} / ${subcategoryLabel()} / ${mall==='all'?'전체 쇼핑몰':mall}`,`브랜드·쇼핑몰 증감별 상위 ${top}개 + 나머지 증감 합계 · 금액은 반올림 표시`,''],nodes=[];
+ const lines=['가구·침구 분류별 매출 보고서',`당년 ${c.s} ~ ${c.e} / 전년 ${c.ps} ~ ${c.pe} (${c.label}, 각 ${c.days}일)`,`분석 조건: ${$('channel').selectedOptions[0].text} / ${$('section').value==='all'?'전체 분류':$('section').value} / ${subcategoryLabel()} / ${detailcategoryLabel()} / ${mall==='all'?'전체 쇼핑몰':mall}`,`브랜드·쇼핑몰 증감별 상위 ${top}개 + 나머지 증감 합계 · 금액은 반올림 표시`,''],nodes=[];
  const channels=[...new Set(a.concat(b).map(r=>r.channel))].sort(),ordered=(ra,rb,key)=>compare(ra,rb,key).sort((x,y)=>y.b-x.b||y.a-x.a||String(x.key).localeCompare(String(y.key),'ko'));
  for(const channel of channels){const aa=a.filter(r=>r.channel===channel),bb=b.filter(r=>r.channel===channel);
   for(const mid of ordered(aa,bb,'mid')){
@@ -746,12 +756,13 @@ async function loadPublishedData(force=false){
   const text=await response.text();if(new Blob([text]).size>90*1024*1024)throw Error('공개 JSON은 90MB 이내로 준비해 주세요.');const payload=checkPublicPayload(JSON.parse(text));
   const changed=text!==publishedText||!publicReady;publicReady=true;
   if(changed||force){
-   const prior={};for(const id of ['channel','section','subcategory','current','previous','comparison','start','end'])prior[id]=$(id).value;
+   const prior={};for(const id of ['channel','section','subcategory','detailcategory','current','previous','comparison','start','end'])prior[id]=$(id).value;
    data=cleanSalesRows(payload.rows);audit=payload.audit;internalSnapshots=payload.internalSnapshots;publishedText=text;draftDirty=false;
    if(IS_EDITOR)localStorage.removeItem(DRAFT_KEY);
    setupSelectors();
    for(const id of ['channel','section']){if(Array.from($(id).options).some(o=>o.value===prior[id]))$(id).value=prior[id];}updateSubcategories();
    for(const id of ['subcategory','current','previous','comparison'])if(Array.from($(id).options).some(o=>o.value===prior[id]))$(id).value=prior[id];
+   updateDetailcategories();if(Array.from($('detailcategory').options).some(o=>o.value===prior.detailcategory))$('detailcategory').value=prior.detailcategory;
    if(goodDate(prior.start)&&goodDate(prior.end)&&prior.start<=prior.end&&prior.start.slice(0,4)===$('current').value){$('start').value=prior.start;$('end').value=prior.end;}else{const range=commonRange();$('start').value=range.startFull||'';$('end').value=range.endFull||'';}
    render();
   }
@@ -861,7 +872,7 @@ function season(c){
   row.insertAdjacentHTML('afterend',`<tr class="season-keyword-detail"><td colspan="9">${seasonKeywordBrands(a,b,button.dataset.keyword,c.p,c.y)}</td></tr>`);
  });
  $('season-choice').onchange=e=>{seasonSelection=e.target.value;render();};$('season-scope').onchange=e=>{seasonScope=e.target.value;render();};$('season-order').onchange=e=>{seasonOrder=e.target.value;render();};
- $('season-reset-filter').onclick=()=>{const wanted='침구/커튼/카페트';if(!Array.from($('section').options).some(o=>o.value===wanted)){$('error').textContent='선택한 채널에 침구/커튼/카페트 자료가 없습니다.';return;}$('section').value=wanted;updateSubcategories();$('subcategory').value='all';render();};
+ $('season-reset-filter').onclick=()=>{const wanted='침구/커튼/카페트';if(!Array.from($('section').options).some(o=>o.value===wanted)){$('error').textContent='선택한 채널에 침구/커튼/카페트 자료가 없습니다.';return;}$('section').value=wanted;updateSubcategories();$('subcategory').value='all';updateDetailcategories();$('detailcategory').value='all';render();};
  const labels=[],va=[],vb=[];for(let t=Date.parse(c.s);t<=Date.parse(c.e);t+=DAY_MS){const dt=new Date(t).toISOString().slice(0,10),pd=shiftDate(c.ps,(t-Date.parse(c.s))/DAY_MS);labels.push(dt.slice(5)+' ↔ '+pd.slice(5));va.push(sum(a.filter(r=>r.date===pd)));vb.push(sum(b.filter(r=>r.date===dt)));}
  chart('season-daily',labels,[{label:String(c.p),data:va},{label:String(c.y),data:vb}],'line');
  setExport(['선택시즌','분석범위','당년시작일','당년종료일','전년시작일','전년종료일','상품명','브랜드','채널','상품코드','전년시즌분류','당년시즌분류','전년매칭키워드','당년매칭키워드','전년매출','당년매출','증감액','전년수량','당년수량','전년평균단가','당년평균단가'],products.map(r=>[seasonSelection==='all'?'전체 시즌상품':SEASON_NAMES[seasonSelection],seasonScope==='bedding'?'침구 소분류만':'침구/커튼/카페트 전체',c.s,c.e,c.ps,c.pe,r.sample.name,r.sample.brand,cname(r.sample.channel),r.sample.pid||r.sample.sid||'',rowGroups(r.rowsA),rowGroups(r.rowsB),hits(r.rowsA),hits(r.rowsB),r.a,r.b,r.diff,r.qa,r.qb,r.qa>0?r.a/r.qa:'',r.qb>0?r.b/r.qb:'']));

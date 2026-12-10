@@ -46,6 +46,19 @@ with sync_playwright() as p:
   assert '돌/흙침대' in page.locator('#overview-category-table').inner_text() and '돌/침대.소파' not in page.locator('#overview-category-table').inner_text()
   page.select_option('#section','침실가구');page.select_option('#subcategory',label='침대');assert page.locator('#overview-category-table tbody tr').count()==2
   assert page.evaluate("Chart.getChart(document.getElementById('cats')).data.datasets.map(s=>s.data.reduce((a,b)=>a+b,0))")==[600,600]
+  page.select_option('#detailcategory',label='돌/흙침대')
+  assert page.evaluate('[lastContext.ra,lastContext.rb]')==[400,400]
+  assert page.evaluate("lastContext.base.every(r=>SalesHierarchy.path(r)[2]==='돌/흙침대')")
+  for target in ['products','malls','report','overview']:
+   page.locator(f'[data-tab="{target}"]').click()
+   assert page.evaluate('[lastContext.ra,lastContext.rb]')==[400,400]
+   assert not page.locator('#error').inner_text()
+  page.select_option('#subcategory',label='매트리스')
+  assert page.locator('#detailcategory').input_value()=='all'
+  assert page.locator('#detailcategory option').all_inner_texts()==['전체 세분류','스프링']
+  page.select_option('#detailcategory',label='스프링')
+  assert page.evaluate('[lastContext.ra,lastContext.rb]')==[600,600]
+  page.select_option('#detailcategory','all')
   assert page.locator('#overview-monthly').count()==1 and not page.locator('#error').inner_text() and not errors,errors
   page.close()
  b.close()
