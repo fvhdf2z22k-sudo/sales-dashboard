@@ -21,6 +21,18 @@ with sync_playwright() as p:
   assert page.locator('#subcategory').locator('xpath=..').inner_text().startswith('소분류')
   page.locator('#start').fill('2026-01-02');page.locator('#end').fill('2026-01-02');page.locator('#end').dispatch_event('change')
   original=page.evaluate('[data.length,sum(data),lastContext.ra,lastContext.rb]')
+  assert '돌/흙침대' in page.locator('#weekly-category-key option:checked').inner_text()
+  assert page.evaluate("Chart.getChart(document.getElementById('category-weekly')).data.datasets.map(s=>s.data.reduce((a,b)=>a+b,0))")==[400,400]
+  for weekly_level in ['mid','sub','det']:
+   page.select_option('#weekly-category-level',weekly_level)
+   options=page.locator('#weekly-category-key option').evaluate_all('(els)=>els.map(e=>e.value)')
+   for key in options:
+    page.select_option('#weekly-category-key',key)
+    actual=page.evaluate("Chart.getChart(document.getElementById('category-weekly')).data.datasets.map(s=>s.data.reduce((a,b)=>a+b,0))")
+    expected=page.evaluate("[lastContext.a,lastContext.b].map(rs=>sum(rs.filter(r=>JSON.stringify(SalesHierarchy.path(r).slice(0,SalesHierarchy.levels[weeklyCategoryLevel].columns.length))===weeklyCategoryKey)))")
+    assert actual==expected
+  assert page.evaluate('[data.length,sum(data),lastContext.ra,lastContext.rb]')==original
+
   for level,count,names in [('mid',2,['중분류']),('sub',3,['중분류','소분류']),('det',4,['중분류','소분류','세분류'])]:
    page.locator(f'[data-overview-level="{level}"]').click()
    assert page.locator('#overview-category-table tbody tr').count()==count

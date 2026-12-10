@@ -151,21 +151,41 @@ function overviewWeeklySales(c){
  });
  return {weeks,labels:weeks.map(w=>w.s.slice(5)+' ~ '+w.e.slice(5)),sets};
 }
+let weeklyCategoryLevel='det',weeklyCategoryKey=null;
+function categoryWeeklyModel(c){
+ const choices=window.SalesHierarchy.compare(c.a,c.b,weeklyCategoryLevel);
+ const selected=choices.find(r=>r.key===weeklyCategoryKey)||choices.find(r=>r.path.at(-1)==='돌/흙침대')||choices[0];
+ weeklyCategoryKey=selected?.key||null;
+ const matches=r=>JSON.stringify(window.SalesHierarchy.path(r).slice(0,window.SalesHierarchy.levels[weeklyCategoryLevel].columns.length))===weeklyCategoryKey;
+ const filtered={...c,a:c.a.filter(matches),b:c.b.filter(matches)};
+ const sales=overviewWeeklySales(filtered),quantities=overviewWeeklySales({...filtered,a:filtered.a.map(r=>({...r,rev:r.qty})),b:filtered.b.map(r=>({...r,rev:r.qty}))});
+ return {choices,selected,sales,quantities};
+}
+function categoryWeeklyPanel(m,c){
+ const {choices,selected,sales,quantities}=m;
+ return panel('분류별 주별 매출 추이',`<div class="sectionhead"><label>분류 단계<select id="weekly-category-level">${Object.entries(window.SalesHierarchy.levels).map(([key,v])=>`<option value="${key}" ${key===weeklyCategoryLevel?'selected':''}>${v.label}</option>`).join('')}</select></label><label>분류 선택<select id="weekly-category-key">${choices.map(r=>`<option value="${esc(r.key)}" ${r.key===weeklyCategoryKey?'selected':''}>${esc(r.label)}</option>`).join('')}</select></label></div><p>${selected?esc(selected.label):'선택 조건의 분류 자료가 없습니다.'}</p><small>상단 채널·분류·기간을 적용합니다. 당년 월~일 기준으로 전년 대응 기간과 비교합니다. 판매수량·평균단가로 매출 증가 요인을 함께 살펴보세요. 일부 주는 일수가 짧아 전주 대비에서 제외합니다. 기온 자료는 연결되어 있지 않아 기온과의 상관관계를 판단할 수 없습니다.</small><div class="chart"><canvas id="category-weekly" role="img" aria-label="선택 분류 전년 당년 주별 매출 추이"></canvas></div><details open><summary>분류별 주간 실적</summary>${table(['당년 기간','전년 비교 기간',c.p+'년 매출',c.y+'년 매출','YoY 증감률','전주 대비','전년 수량','당년 수량','당년 평균판매단가'],sales.weeks.map((w,i)=>{
+ const a=sales.sets[0].data[i],b=sales.sets[1].data[i],qa=quantities.sets[0].data[i],qb=quantities.sets[1].data[i],full=w=>Date.parse(w.e)-Date.parse(w.s)===6*86400000;
+ return [w.s+' ~ '+w.e,w.ps+' ~ '+w.pe,won(a),won(b),percent(ratio(a,b)),i&&full(w)&&full(sales.weeks[i-1])?percent(ratio(sales.sets[1].data[i-1],b)):'—',won(qa),won(qb),qb>0?won(b/qb)+'원':'—'];
+ }))}</details>`);
+}
 function overview(c){
  const d=c.rb-c.ra,avgA=c.qa>0?c.ra/c.qa:null,avgB=c.qb>0?c.rb/c.qb:null;
  const decomp=avgA!==null&&avgB!==null?{vol:(c.qb-c.qa)*avgA,price:(avgB-avgA)*c.qb}:null;
  const level=window.overviewCategoryLevel,levelInfo=window.SalesHierarchy.levels[level];
- const ch=compare(c.a,c.b,'channel'),cats=window.SalesHierarchy.compare(c.a,c.b,level),monthly=overviewMonthlySales(c),weekly=overviewWeeklySales(c);
+ const ch=compare(c.a,c.b,'channel'),cats=window.SalesHierarchy.compare(c.a,c.b,level),monthly=overviewMonthlySales(c),weekly=overviewWeeklySales(c),categoryWeekly=categoryWeeklyModel(c);
  const categoryCells=r=>[...r.path.map(esc),won(r.a),won(r.b),`<span class="${cls(r.diff)}">${signed(r.diff)}</span>`,percent(ratio(r.a,r.b)),won(r.qa)+' → '+won(r.qb)];
  const rr=r=>[esc(r.key==='danawa'?'다나와':r.key==='enuri'?'에누리':r.key),won(r.a),won(r.b),`<span class="${cls(r.diff)}">${signed(r.diff)}</span>`,percent(ratio(r.a,r.b)),won(r.qa)+' → '+won(r.qb)];
  $('view').innerHTML=`<div class="cards">${kpi(c.y+'년 매출',won(c.rb)+'원',`<span class="${cls(d)}">${percent(ratio(c.ra,c.rb))} · ${signed(d)}원</span>`)}${kpi(c.p+'년 동기간 매출',won(c.ra)+'원',c.ps+' ~ '+c.pe)}${kpi('판매수량',won(c.qb)+'개',`${won(c.qa)}개 → ${won(c.qb)}개 · ${percent(ratio(c.qa,c.qb))}`)}${kpi('평균 판매단가',won(avgB)+'원',`${won(avgA)}원 → ${won(avgB)}원`)}</div>`+
  panel('매출 변화 요약',`<div class="notice">${c.label} ${c.days}일 기준, 매출은 ${d>=0?'증가':'감소'}했습니다. 전년 대비 <b>${signed(d)}원 (${percent(ratio(c.ra,c.rb))})</b>입니다.</div>${decomp?`<p>매출 증감 ${signed(d)}원 = 판매량 변화 ${signed(decomp.vol)}원 + 평균단가 변화 ${signed(decomp.price)}원</p><small>전년 평균단가를 고정한 판매량 효과 + 당년 판매량 기준 평균단가 효과입니다. 평균단가 효과에는 상품 구성 변화가 포함되며, 가격 인상·인하의 직접적인 증거가 아닙니다.</small>`:'<p>양년 판매수량이 양수일 때 매출 변화를 분해합니다.</p>'}`)+
  `<div class="grid">${panel('월별 매출 ('+c.label+' · 선택 기간)',`<small>상단 채널·분류·기간을 적용해 실제 판매월별로 합산합니다. 월 일부만 선택하면 해당 일자만 포함합니다. 동일 요일 비교의 양년 시작·종료일 차이는 유지하며, 월별 합계는 위 매출 합계와 같습니다.</small><div class="chart"><canvas id="overview-monthly" role="img" aria-label="선택 기간 전년 당년 월별 매출 비교"></canvas></div>`)}${panel(levelInfo.label+'별 매출',`<div class="sectionhead">${Object.entries(window.SalesHierarchy.levels).map(([key,value])=>`<button type="button" data-overview-level="${key}" aria-pressed="${key===level}" class="${key===level?'primary':''}">${value.label}별</button>`).join('')}</div><small>중분류: 침실가구·침구/커튼/카페트 → 소분류: 침대·매트리스·침구·카페트/대자리·커튼/블라인드 → 세분류: 크기·소재·침구 종류. 상위 경로별로 구분하며 미분류도 합계에 포함합니다.</small><div class="chart" style="height:${Math.max(280,cats.length*36)}px"><canvas id="cats" aria-label="${levelInfo.label}별 전년 당년 매출" role="img"></canvas></div>`)}</div>`+
  panel('주별 매출 ('+c.label+' · 선택 기간)',`<small>당년 월요일~일요일을 기준으로 묶고, 전년은 선택한 비교 기준의 대응 일자를 합산합니다. 첫 주와 마지막 주는 선택 기간 내 날짜만 포함하며, 주별 합계는 위 매출 합계와 같습니다.</small><div class="chart"><canvas id="overview-weekly" role="img" aria-label="선택 기간 전년 당년 주별 매출 비교"></canvas></div><details><summary>주별 매출 수치 보기</summary>${table(['당년 기간','전년 비교 기간',c.p+'년 매출',c.y+'년 매출','증감액','YoY 증감률'],weekly.weeks.map((w,i)=>[w.s+' ~ '+w.e,w.ps+' ~ '+w.pe,won(weekly.sets[0].data[i]),won(weekly.sets[1].data[i]),signed(weekly.sets[1].data[i]-weekly.sets[0].data[i]),percent(ratio(weekly.sets[0].data[i],weekly.sets[1].data[i]))]))}</details>`)+
+ categoryWeeklyPanel(categoryWeekly,c)+
  panel('채널별 실적',table(['채널',c.p+'년 매출',c.y+'년 매출','증감액','증감률','판매수량'],ch.map(rr)))+panel(levelInfo.label+'별 실적',`<div id="overview-category-table">`+table([...levelInfo.columns,c.p+'년 매출',c.y+'년 매출','증감액','증감률','판매수량'],cats.map(categoryCells))+'</div>');
- chart('overview-weekly',weekly.labels,weekly.sets,'bar');chart('overview-monthly',monthly.labels,monthly.sets,'line');chart('cats',cats.map(r=>r.label),[{label:String(c.p),data:cats.map(r=>r.a)},{label:String(c.y),data:cats.map(r=>r.b)}]);
+ chart('category-weekly',categoryWeekly.sales.labels,categoryWeekly.sales.sets,'line');chart('overview-weekly',weekly.labels,weekly.sets,'bar');chart('overview-monthly',monthly.labels,monthly.sets,'line');chart('cats',cats.map(r=>r.label),[{label:String(c.p),data:cats.map(r=>r.a)},{label:String(c.y),data:cats.map(r=>r.b)}]);
  const categoryChart=charts.at(-1);categoryChart.options.indexAxis='y';categoryChart.options.scales={x:{beginAtZero:true,ticks:{callback:v=>Math.abs(v)>=1e8?(v/1e8).toFixed(1)+'억':Math.abs(v)>=1e4?(v/1e4).toFixed(0)+'만':v}},y:{}};categoryChart.options.plugins.tooltip.callbacks.label=ctx=>ctx.dataset.label+': '+won(ctx.parsed.x)+'원';categoryChart.update();
  document.querySelectorAll('[data-overview-level]').forEach(button=>button.onclick=()=>{window.overviewCategoryLevel=button.dataset.overviewLevel;render();});
+ $('weekly-category-level').onchange=e=>{weeklyCategoryLevel=e.target.value;weeklyCategoryKey=null;render();};
+ $('weekly-category-key').onchange=e=>{weeklyCategoryKey=e.target.value;render();};
  setExport([...levelInfo.columns,c.p+'년 매출',c.y+'년 매출','증감액','전년수량','당년수량'],cats.map(r=>[...r.path,r.a,r.b,r.diff,r.qa,r.qb]));
 }
 let driverKey='sub',driverOrder='down';
