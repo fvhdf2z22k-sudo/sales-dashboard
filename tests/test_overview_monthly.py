@@ -26,13 +26,21 @@ with sync_playwright() as p:
     assert chart['labels']==(['1월','2월','3월'] if end.endswith('03-31') else ['1월','2월'])
     totals=[sum(v or 0 for v in s['data']) for s in chart['datasets']]
     assert totals==page.evaluate('[lastContext.ra,lastContext.rb]')
+    weekly=page.evaluate("Chart.getChart(document.getElementById('overview-weekly')).data")
+    assert [sum(ds['data']) for ds in weekly['datasets']]==totals
+    assert '0원 날짜 · 집계 상태' not in page.locator('#view').inner_text()
+    assert page.evaluate("overviewWeeklySales(lastContext).weeks.every(w=>w.s>=lastContext.s&&w.e<=lastContext.e)")
     assert '월별 매출' in page.locator('#view').inner_text() and page.locator('#daily').count()==0
   page.select_option('#comparison','weekday')
   assert page.evaluate("Chart.getChart(document.getElementById('overview-monthly')).data.datasets.map(s=>s.data.reduce((a,v)=>a+(v||0),0))")==page.evaluate('[lastContext.ra,lastContext.rb]')
+  assert page.evaluate("Chart.getChart(document.getElementById('overview-weekly')).data.datasets.map(s=>s.data.reduce((a,v)=>a+v,0))")==page.evaluate('[lastContext.ra,lastContext.rb]')
+  weeklyBoundary=page.evaluate("""()=>overviewWeeklySales({p:2025,y:2026,ps:'2024-12-31',pe:'2025-01-08',s:'2026-01-01',e:'2026-01-09',a:[{date:'2024-12-31',rev:5},{date:'2025-01-04',rev:-2}],b:[{date:'2026-01-01',rev:20},{date:'2026-01-05',rev:30}]})""")
+  assert weeklyBoundary['labels']==['01-01 ~ 01-04','01-05 ~ 01-09']
+  assert weeklyBoundary['sets'][0]['data']==[5,-2] and weeklyBoundary['sets'][1]['data']==[20,30]
   boundary=page.evaluate("""()=>overviewMonthlySales({p:2025,y:2026,ps:'2024-12-31',pe:'2025-01-02',s:'2026-01-01',e:'2026-01-03',a:[{date:'2024-12-31',rev:5},{date:'2025-01-01',rev:10}],b:[{date:'2026-01-01',rev:20}]})""")
   assert boundary['labels']==['이전해 12월','1월']
   assert boundary['sets'][0]['data']==[5,10] and boundary['sets'][1]['data']==[None,20]
   assert not errors and not page.locator('#error').inner_text(),errors
   page.close()
  b.close()
-print('PASS monthly chart replacement, actual calendar months, signed sales, partial months, both comparison modes/channels, KPI reconciliation and year boundary in viewer/editor')
+print('PASS weekly and monthly charts, removed overview zero-status panel, partial Monday-Sunday weeks, actual calendar months, signed sales, partial months, both comparison modes/channels, KPI reconciliation and year boundary in viewer/editor')
