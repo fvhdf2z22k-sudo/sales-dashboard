@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T18:39:33.385350+09:00",
-  "attemptedAt": "2026-12-13T18:39:33.385350+09:00",
-  "windowStart": "2026-11-14",
-  "windowEnd": "2026-12-13",
+  "updatedAt": "2026-12-14T18:58:46.320800+09:00",
+  "attemptedAt": "2026-12-14T18:58:46.320800+09:00",
+  "windowStart": "2026-11-15",
+  "windowEnd": "2026-12-14",
   "status": "ok",
   "errors": [],
   "articles": [
@@ -270,6 +270,36 @@
       "insight": "브랜드별 매출·수량 증감과 비교하세요. 회사 전체 실적과 우리 채널 실적의 범위는 다릅니다."
     },
     {
+      "title": "씰리침대 “연말 맞아 매트리스 할인·사은품 행사 진행”",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5nZmp6TUsxbGRVYTgxaDFYdmxaemJkcTZ5Zy0yemhYMUJ5T1JGQk5wNUhVcDRZRzE2dmxKUWZkN2JtcXNHVUg2ZzE2OWdPVEYzdDI1b0l1ZnpVRnFMNWpTUmJNVGRnSzJP0gFsQVVfeXFMTmZTTmh6VHEzeGtTSGNnbGZyd0pDemlWQ0JqZ0FTejREcG1QdXJRMDlIVkF4cm9maVdNMEFkME1Fb1lwZDhndTFRekJoODdpd2VjWldueXJjbUpuUGVENmxqMXpqZDVJNzdzZTN3?oc=5",
+      "source": "직썰",
+      "date": "2026-12-14",
+      "keywords": [
+        "침대"
+      ],
+      "topic": "행사·프로모션",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "\"할인에 사은품까지 \"…씰리침대, 연말 프로모션",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9zUUtXcGl5VjZ6UmxLS0NMMnRfMW9ncWdUaXQ4T1RqcEdLRkdjYkhoaHJpcllndmJRVHE3Zm1Dc2pMMjBQVzFDaTdiOFpLaWJmQUt2THE2a3hQT281d2dDRzVrMDhGaF9RZklSTVRmek50RnNMa1ZPM9IBeEFVX3lxTE9zUUtXcGl5VjZ6UmxLS0NMMnRfMW9ncWdUaXQ4T1RqcEdLRkdjYkhoaHJpcllndmJRVHE3Zm1Dc2pMMjBQVzFDaTdiOFpLaWJmQUt2THE2a3hQT281d2dDRzVrMDhGaF9RZklSTVRmek50RnNMa1ZPMw?oc=5",
+      "source": "뉴시스",
+      "date": "2026-12-14",
+      "keywords": [
+        "침대"
+      ],
+      "topic": "행사·프로모션",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
       "title": "소노시즌, 연말 맞아 침대·침구·생활용품 할인 행사",
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9GcVhDU0Fhc3lMRVlkckt0UzZncm5zc2pMampKTlVuWFZudDhhc25qaV9QU3lhYUQ5MjBJbHZiQ0NjUTlkT01oWWFMYU5ySlBnb1pUYnprQkhlZkhIeGJtY29iRnlxczdYQmFLeDZwZThOZU82Tnl5d3VR?oc=5",
       "source": "로이슈",
@@ -283,36 +313,6 @@
       "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
       "evidence": "본문·핵심 수치 미검증",
       "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
-    },
-    {
-      "title": "연말 침실 새 단장 기회…시몬스, 연말 할인 행사 진행…매트리스·프레임 동시 구매 시 추가 할인",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1EOWJ4Z1dWR2dCdDV1Rl9WbHJQMnVHOU5QYVJnLUk2ZnQ2RVF2eFo2VzAyVWFYczNyN1k5UHJESFpITHFTc1dtQ1kwQ3dRcUthV1doTDRfTlNCZw?oc=5",
-      "source": "한국경제",
-      "date": "2026-12-08",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "행사·프로모션",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
-    },
-    {
-      "title": "모베, 모션침대 신제품 ‘모노’ 트윈 모션베드 출시",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1IY1Nnc2lkUzZNd09KZUlIQ3pSZHVxaDVNbnJYWDBnalR6RnV3aDZLbTlqOWR6TEFHYlVOYVgydk5ZY2drVzVyUVBQNS1wSWx4MjVwZHRiNm93MWJZOXdZTUhB?oc=5",
-      "source": "스포츠월드",
-      "date": "2026-12-07",
-      "keywords": [
-        "침대"
-      ],
-      "topic": "신상품·출시",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
     }
   ]
 }
