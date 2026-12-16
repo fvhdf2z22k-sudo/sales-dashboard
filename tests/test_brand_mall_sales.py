@@ -25,5 +25,19 @@ with sync_playwright() as p:
  page.locator('[data-brand-mall="B"]').click();assert page.locator('#brand-mall-brand').input_value()=='B';assert table.locator('tbody tr').count()==1 and '100.0%' in table.inner_text()
  page.locator('[data-brand-mall="A"]').click();page.select_option('#channel','enuri');assert page.locator('#brand-mall-brand').input_value()=='A';assert table.locator('tbody tr').count()==1 and '100.0%' in table.inner_text()
  page.select_option('#channel','danawa');page.select_option('#section','침실가구');assert page.locator('#brand-mall-brand').input_value()=='가구브랜드';assert '가구몰' in table.inner_text() and 'Y' not in table.inner_text()
+ page.select_option('#section','침구/커튼/카페트')
+ assert page.locator('#brand-mall-brand option').first.inner_text()=='전체'
+ page.select_option('#brand-mall-brand','')
+ assert page.locator('#brand-mall-brand').input_value()==''
+ totals=page.evaluate('brandMallAnalysis(lastContext,null)')
+ assert totals['ra']==1099 and totals['rb']==1144
+ assert sum(r['b'] for r in totals['rows'])==1144
+ monthly=page.evaluate("Chart.getChart(document.getElementById('brand-monthly')).data.datasets.map(s=>s.data.reduce((a,v)=>a+(v||0),0))")
+ assert monthly==[1099,1144]
+ with page.expect_download() as dl:page.locator('#brand-mall-csv').click()
+ records=list(csv.reader(io.StringIO(Path(dl.value.path()).read_text('utf-8-sig'))))
+ assert all(r[7]=='전체' for r in records[1:]) and sum(float(r[11]) for r in records[1:])==1144
+ page.select_option('#brand-mall-brand','A')
+ assert page.evaluate('brandMallAnalysis(lastContext,selectedProductBrand).rb')==145
  assert not page.locator('#error').inner_text() and not errors,errors;b.close()
 print('PASS renamed tab, brand click/select, mall ranking and brand-only shares, refunds/unknowns, filter reset and CSV reconciliation')
