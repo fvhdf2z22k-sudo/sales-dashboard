@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T09:54:45.367023+09:00",
-  "attemptedAt": "2026-12-20T09:54:45.367023+09:00",
-  "windowStart": "2026-11-21",
-  "windowEnd": "2026-12-20",
+  "updatedAt": "2026-12-21T10:14:13.162041+09:00",
+  "attemptedAt": "2026-12-21T10:14:13.162041+09:00",
+  "windowStart": "2026-11-22",
+  "windowEnd": "2026-12-21",
   "status": "ok",
   "errors": [],
   "articles": [
@@ -35,6 +35,21 @@
       "summary": "공시를 인용해 에이스침대의 3분기 매출 감소와 원가 부담에 따른 수익성 악화를 보도했습니다.",
       "evidence": "2026년 3분기 연결 매출 789억원, 전년 동기 대비 1.3% 감소. 영업이익 98억원, 20.1% 감소. 기사 내 공시 인용이며 공시 원문 별도 대조 전입니다.",
       "insight": "에이스침대의 우리 채널 매출·수량·평균단가를 함께 비교하세요. 연결 실적과 판매 데이터는 범위가 달라 직접 대사할 수 없습니다."
+    },
+    {
+      "title": "시몬스, 연말 침실 교체 수요 공략..매트리스 할인·사은품 혜택 확대",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE45SXAwYUo4dlNsVzJrbG5FdjFpdmNLelYybkx4N2hxRWNaeTFfLXlQM1BQbm9KenNiTDlDMzRNSkFXTlVuclFDay1yam9tX3AtS1E?oc=5",
+      "source": "한국정경신문",
+      "date": "2026-12-20",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "행사·프로모션",
+      "score": 3,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
     },
     {
       "title": "안정호 시몬스 대표, '초격차 기술' 내세웠지만 R&D는 매출 0.5%…'1위' 간판도 흔들",
@@ -270,11 +285,12 @@
       "insight": "브랜드별 매출·수량 증감과 비교하세요. 회사 전체 실적과 우리 채널 실적의 범위는 다릅니다."
     },
     {
-      "title": "시몬스, 연말 프로모션… 최상위 라인업도 할인",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpLTI2cHRneUZnNHFrUkZoOGUwbW5SZ0RncEpRcndsYVVrbjRjdzgwenV3YjJWLUJ2bF83YkFzN2FFR050T28tQzhJMnZURG1FeVhIdTc3UThFQVB4SF8xTW02Q0lDbEI3TEpCSk0wT2Q?oc=5",
-      "source": "IT조선",
-      "date": "2026-12-18",
+      "title": "시몬스, 연말 침대 할인 행사…매트리스·프레임 등 구매 혜택 확대",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9JUThrSEpiY1M0SjRENUh6V0ZXbHo1Q1NJMl9Ua3c1Zm02UFVsX2laaG02d0x6RmxEMGpPZjlnWXJQN2k4YnJQUTJFMVNlTTdpT3A0NUp5UmE?oc=5",
+      "source": "뷰어스",
+      "date": "2026-12-20",
       "keywords": [
+        "침대",
         "시몬스"
       ],
       "topic": "행사·프로모션",
@@ -285,28 +301,12 @@
       "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
     },
     {
-      "title": "에이스침대 내년 1월 가격 인상 추진",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5zLXhaNXhaLTBDMGRVMFpCMVdRNkI5NmxGM1VWYklQMXJxMjQ2cGphMEZDTXFQcE9GSG1MQVJnUG9mdE9CUkRFQm5aR0ZXa2c2WHRYX291QTZlSGszTkl6MA?oc=5",
-      "source": "아시아경제",
-      "date": "2026-12-15",
+      "title": "시몬스, 연말 프로모션… 최상위 라인업도 할인",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpLTI2cHRneUZnNHFrUkZoOGUwbW5SZ0RncEpRcndsYVVrbjRjdzgwenV3YjJWLUJ2bF83YkFzN2FFR050T28tQzhJMnZURG1FeVhIdTc3UThFQVB4SF8xTW02Q0lDbEI3TEpCSk0wT2TSAXRBVV95cUxObC16WjFqTkNsdEk2eF9sUW5waXE5OW9rNFQwb2x4MlBFU0paQXdpaWZKSkdJaHVvWUFQOEJzZWtvd1ZSelc5NTdqRl9pb0V4aG5nVVg4MGpwamVKZGMwc3REZGJxaDhfZU5iNWJkVnZSZk1DRA?oc=5",
+      "source": "IT조선",
+      "date": "2026-12-20",
       "keywords": [
-        "침대",
-        "에이스침대"
-      ],
-      "topic": "가격·경쟁",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "평균판매단가와 판매수량을 함께 비교하세요. 단가 변화에는 상품 구성 효과도 포함됩니다."
-    },
-    {
-      "title": "씰리침대 “연말 맞아 매트리스 할인·사은품 행사 진행”",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5nZmp6TUsxbGRVYTgxaDFYdmxaemJkcTZ5Zy0yemhYMUJ5T1JGQk5wNUhVcDRZRzE2dmxKUWZkN2JtcXNHVUg2ZzE2OWdPVEYzdDI1b0l1ZnpVRnFMNWpTUmJNVGRnSzJP0gFsQVVfeXFMTmZTTmh6VHEzeGtTSGNnbGZyd0pDemlWQ0JqZ0FTejREcG1QdXJRMDlIVkF4cm9maVdNMEFkME1Fb1lwZDhndTFRekJoODdpd2VjWldueXJjbUpuUGVENmxqMXpqZDVJNzdzZTN3?oc=5",
-      "source": "직썰",
-      "date": "2026-12-14",
-      "keywords": [
-        "침대"
+        "시몬스"
       ],
       "topic": "행사·프로모션",
       "score": 2,
