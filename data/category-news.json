@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T10:14:13.162041+09:00",
-  "attemptedAt": "2026-12-21T10:14:13.162041+09:00",
-  "windowStart": "2026-11-22",
-  "windowEnd": "2026-12-21",
+  "updatedAt": "2026-12-22T12:19:20.716520+09:00",
+  "attemptedAt": "2026-12-22T12:19:20.716520+09:00",
+  "windowStart": "2026-11-23",
+  "windowEnd": "2026-12-22",
   "status": "ok",
   "errors": [],
   "articles": [
@@ -35,6 +35,22 @@
       "summary": "공시를 인용해 에이스침대의 3분기 매출 감소와 원가 부담에 따른 수익성 악화를 보도했습니다.",
       "evidence": "2026년 3분기 연결 매출 789억원, 전년 동기 대비 1.3% 감소. 영업이익 98억원, 20.1% 감소. 기사 내 공시 인용이며 공시 원문 별도 대조 전입니다.",
       "insight": "에이스침대의 우리 채널 매출·수량·평균단가를 함께 비교하세요. 연결 실적과 판매 데이터는 범위가 달라 직접 대사할 수 없습니다."
+    },
+    {
+      "title": "시몬스, 쿠션감 살린 침대 프레임 ‘세딜’ 선봬… 침실 인테리어 수요 공략",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1DMXo5dkVWTkVFVXZWSWhqaXBfanlrZTNZMDY0SVdYTjZTSExGRngwcl9iOW1JR2luN1RySk9vZy14R0FVTUozX1B1SThYQkNKUmdITDg3dEdvX0NMMUVlalh1MFQ0d1hrU0d0dWFUeUk?oc=5",
+      "source": "Korea IT Times",
+      "date": "2026-12-22",
+      "keywords": [
+        "침대",
+        "시몬스"
+      ],
+      "topic": "수요·트렌드",
+      "score": 3,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "크기·유형별 매출 비중과 판매수량 추이를 확인하세요."
     },
     {
       "title": "시몬스, 연말 침실 교체 수요 공략..매트리스 할인·사은품 혜택 확대",
@@ -269,51 +285,36 @@
       "insight": "브랜드별 매출·수량 증감과 비교하세요. 회사 전체 실적과 우리 채널 실적의 범위는 다릅니다."
     },
     {
-      "title": "부분 난방 수요에 ‘초슬림 온열매트’ 판매 급증…에이스침대, 10월 판매량 262% 늘어",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9BcllrOEc1OTl2c29NNW9zZy04RkxoOGRTNEE3SE5YUi1HOTkzVzRrUE1mUUMtOVVoTTlnMENBdW1UVkNMQmxibE1QUnJQZkdlVU9GVjl1WXlXRE0xblZYNE5maFMwRUNyM3FXSm5R?oc=5",
-      "source": "아시아투데이",
-      "date": "2026-11-22",
-      "keywords": [
-        "침대",
-        "에이스침대"
-      ],
-      "topic": "매출·실적",
-      "score": 3,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "브랜드별 매출·수량 증감과 비교하세요. 회사 전체 실적과 우리 채널 실적의 범위는 다릅니다."
-    },
-    {
-      "title": "시몬스, 연말 침대 할인 행사…매트리스·프레임 등 구매 혜택 확대",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9JUThrSEpiY1M0SjRENUh6V0ZXbHo1Q1NJMl9Ua3c1Zm02UFVsX2laaG02d0x6RmxEMGpPZjlnWXJQN2k4YnJQUTJFMVNlTTdpT3A0NUp5UmE?oc=5",
-      "source": "뷰어스",
-      "date": "2026-12-20",
+      "title": "시몬스 침대, 신제품 프레임 ‘세딜’ 출시",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5LQkVEeVc1UGM4ck5HdUhBTlFuS2FGNzhLMnBEcG1yZVNDN0stZ0F0b1dhVWVrR2tqYThhVkZLQ3VrMjJXV1NJLXByNk5JNzB0bndacw?oc=5",
+      "source": "이투데이",
+      "date": "2026-12-22",
       "keywords": [
         "침대",
         "시몬스"
       ],
-      "topic": "행사·프로모션",
+      "topic": "신상품·출시",
       "score": 2,
       "review": "제목 기준 후보",
       "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
       "evidence": "본문·핵심 수치 미검증",
-      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
     },
     {
-      "title": "시몬스, 연말 프로모션… 최상위 라인업도 할인",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpLTI2cHRneUZnNHFrUkZoOGUwbW5SZ0RncEpRcndsYVVrbjRjdzgwenV3YjJWLUJ2bF83YkFzN2FFR050T28tQzhJMnZURG1FeVhIdTc3UThFQVB4SF8xTW02Q0lDbEI3TEpCSk0wT2TSAXRBVV95cUxObC16WjFqTkNsdEk2eF9sUW5waXE5OW9rNFQwb2x4MlBFU0paQXdpaWZKSkdJaHVvWUFQOEJzZWtvd1ZSelc5NTdqRl9pb0V4aG5nVVg4MGpwamVKZGMwc3REZGJxaDhfZU5iNWJkVnZSZk1DRA?oc=5",
-      "source": "IT조선",
-      "date": "2026-12-20",
+      "title": "시몬스 침대, 신제품 프레임 ‘세딜’ 출시…﻿\"볼륨감 있는 쿠션형\"",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBMdmgxcVlLZnhpSGRuZGdFQUtOTkJ5WTNjVHZpOGVKclhrY3lObUQ0cG1Iem5hNmh0VEpzZmswN054ZTRYdTk1cnZsaTRsSmNScDVKWk1ZTzRfN0s2SDdxSmFtOGdNVlE?oc=5",
+      "source": "문화저널21",
+      "date": "2026-12-22",
       "keywords": [
+        "침대",
         "시몬스"
       ],
-      "topic": "행사·프로모션",
+      "topic": "신상품·출시",
       "score": 2,
       "review": "제목 기준 후보",
       "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
       "evidence": "본문·핵심 수치 미검증",
-      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
     }
   ]
 }
