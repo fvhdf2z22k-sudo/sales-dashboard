@@ -17,7 +17,7 @@ function clean(r){
   const named=_categoryFromName(x.cat,x.name),size=named?null:_bedSizeFromName(x.cat,x.name);
   if(named){x.sub=named.sub;x.det=named.det;}else if(size)x.det=size;
   x.major=c.major;x.catParts=c.parts;x.categoryKnown=c.known||!!named||!!size;x.categoryBasis=named?named.basis:size?'상품명 크기 보완':'원본 코드';
-  const malls={536:'G마켓',4027:'옥션',5910:'11번가',7861:'쿠팡',47:'신세계몰',49:'롯데ON',663:'롯데홈쇼핑',57:'현대Hmall',75:'GS SHOP',6252:'하이마트',29297:'오늘의집'};
+  const malls={7851:'더현대닷컴',536:'G마켓',4027:'옥션',5910:'11번가',7861:'쿠팡',47:'신세계몰',49:'롯데ON',663:'롯데홈쇼핑',57:'현대Hmall',75:'GS SHOP',6252:'하이마트',29297:'오늘의집'};
   x.mall=malls[x.mall]||x.mall||'미확인';
  }
  if(x.mid==='침대/매트리스')x.mid='침실가구';
