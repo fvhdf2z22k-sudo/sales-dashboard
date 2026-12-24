@@ -35,7 +35,7 @@ with sync_playwright() as p:
     exported=page.evaluate('exportRows');assert abs(sum(r[15] for r in exported)-current['rb'])<.001
  with page.expect_download() as dl:page.locator('#csv').click()
  temp=Path('/tmp/season-export.csv');dl.value.save_as(str(temp));csv=temp.read_text(encoding='utf-8-sig');assert '당년매칭키워드' in csv and '구스' in csv
- print('16 MODE/SCOPE/SEASON COMBINATIONS, DAILY CHART TOTALS, PRODUCT TOTALS, CSV PASS',flush=True)
+ print('16 MODE/SCOPE/SEASON COMBINATIONS, MONTHLY CHART TOTALS, PRODUCT TOTALS, CSV PASS',flush=True)
  page.select_option('#section','침실가구');assert '자료가 없습니다' in page.locator('#view').inner_text();page.locator('#season-reset-filter').click();assert page.locator('#section').input_value()=='침구/커튼/카페트'
  page.select_option('#subcategory',label='침구');assert all(r['sub']=='침구' for r in page.evaluate('seasonAnalysis(lastContext).baseB'))
  # Published data stays unchanged and the public site makes no write requests.

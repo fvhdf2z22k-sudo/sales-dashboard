@@ -843,8 +843,28 @@ function seasonKeywordBrands(a,b,keyword,p,y){
  };
  return `<p><b>${esc(keyword)} · 브랜드별 판매액 비중</b></p><small>각 연도의 해당 키워드 전체 판매액을 분모로 계산하며, TOP5 합계 기준이 아닙니다. 양수 판매액 브랜드 중 상위 5개를 표시하고 미확인 브랜드도 포함합니다. 음수 조정도 전체 판매액에 포함하므로 비중이 100%를 넘을 수 있고, 합계가 0원 이하이면 비중은 —로 표시합니다.</small><div class="grid">${yearly(aa,p)}${yearly(bb,y)}</div>`;
 }
+function seasonPeriodComparisons(c,m){
+ const monthly=overviewMonthlySales({...c,a:m.a,b:m.b});
+ const weeks=overviewWeeklySales({...c,a:m.a,b:m.b}).weeks;
+ const source=seasonScopeRows(c.base),selected=seasonTake(source),coverage=new Map();
+ const channels=$('channel').value==='all'?['danawa','enuri']:[$('channel').value];
+ for(const r of source){const key=r.channel+'|'+r.date.slice(0,4),range=coverage.get(key);if(!range)coverage.set(key,[r.date,r.date]);else{if(r.date<range[0])range[0]=r.date;if(r.date>range[1])range[1]=r.date;}}
+ const weekly=weeks.map(w=>{
+  const ps=shiftDate(w.s,-7),pe=shiftDate(w.e,-7),current=sum(m.b.filter(r=>r.date>=w.s&&r.date<=w.e));
+  let covered=true;for(let date=ps;date<=pe;date=shiftDate(date,1))for(const channel of channels){const range=coverage.get(channel+'|'+date.slice(0,4));if(!range||date<range[0]||date>range[1])covered=false;}
+  const previous=covered?sum(selected.filter(r=>r.date>=ps&&r.date<=pe)):null;
+  return {...w,ps,pe,current,previous,wow:previous===null?null:ratio(previous,current)};
+ });
+ return {monthly,weekly};
+}
+function seasonComparisonPanels(c,t){
+ const monthly=t.monthly;
+ return panel('선택 시즌 YoY 월별 비교',`<small>선택 시즌·분석 범위·상단 필터와 양년 선택 기간을 적용해 실제 판매월별로 합산합니다. 월 일부만 선택하면 해당 날짜만 포함하므로 월 전체 실적과 다를 수 있습니다. 동일 요일 비교 시 양년의 시작·종료일 차이를 유지합니다.</small><div class="chart"><canvas id="season-monthly" role="img" aria-label="선택 시즌 YoY 월별 매출 비교"></canvas></div><details><summary>월별 매출 수치 보기</summary>${table(['월',c.p+'년 매출',c.y+'년 매출','증감액','YoY 증감률'],monthly.labels.map((label,i)=>{
+ const a=monthly.sets[0].data[i],b=monthly.sets[1].data[i];return [label,a===null?'—':won(a),b===null?'—':won(b),a===null||b===null?'—':signed(b-a),a===null||b===null?'—':percent(ratio(a,b))];
+ }))}</details>`)+panel('선택 시즌 WoW 주간 비교',`<small>당년 월~일 기준이며, 각 주를 7일 전의 같은 요일 구간과 비교합니다. 첫 주·마지막 주가 일부 일자이면 전주도 같은 요일·일수로 맞춥니다. 전주 비교에는 선택 시작일 전 자료도 사용합니다. 자료 보유 기간 밖이면 —, 전주 매출이 0원 이하이면 비교 기준 없음으로 표시합니다.</small><div class="chart"><canvas id="season-weekly" role="img" aria-label="선택 시즌 WoW 주간 매출 비교"></canvas></div><details open><summary>주간 매출 수치 보기</summary>${table(['당년 주간','전주 비교 기간','전주 매출','해당 주 매출','증감액','WoW 증감률'],t.weekly.map(w=>[w.s+' ~ '+w.e,w.ps+' ~ '+w.pe,w.previous===null?'—':won(w.previous),won(w.current),w.previous===null?'—':signed(w.current-w.previous),w.previous===null?'—':percent(w.wow)]))}</details>`);
+}
 function season(c){
- const m=seasonAnalysis(c),{a,b,ra,rb,qa,qb}=m,diff=rb-ra;
+ const m=seasonAnalysis(c),{a,b,ra,rb,qa,qb}=m,diff=rb-ra,periods=seasonPeriodComparisons(c,m);
  const sort=rows=>rows.sort(seasonOrder==='down'?(x,y)=>x.diff-y.diff:seasonOrder==='up'?(x,y)=>y.diff-x.diff:(x,y)=>y.b-x.b);
  const dim=key=>{const rows=sort(compare(a,b,key));return table(['항목',c.p+'년 매출',c.y+'년 매출','증감액','증감률','전년 수량','당년 수량'],rows.map(r=>[esc(key==='channel'?cname(r.key):r.key),won(r.a),won(r.b),`<span class="${cls(r.diff)}">${signed(r.diff)}</span>`,percent(ratio(r.a,r.b)),won(r.qa),won(r.qb)]));};
  const products=sort(compare(a,b,'productKey'));
@@ -858,7 +878,7 @@ function season(c){
  (!m.baseA.length&&!m.baseB.length?'<div class="notice warn">현재 상단 필터와 분석 범위에 해당하는 침구 자료가 없습니다. 침실가구·매트리스 등을 선택했다면 위의 침구 전체 필터 버튼을 눌러 주세요.</div>':'')+
  `<div class="cards">${kpi('선택 시즌 당년 매출',won(rb)+'원',`<span class="${cls(diff)}">${percent(ratio(ra,rb))} · ${signed(diff)}원</span>`)}${kpi('선택 시즌 판매량',won(qb)+'개',`${won(qa)}개 → ${won(qb)}개 · ${percent(ratio(qa,qb))}`)}${kpi('평균 판매단가',won(qb>0?rb/qb:null)+'원',`${won(qa>0?ra/qa:null)}원 → ${won(qb>0?rb/qb:null)}원`)}${kpi('분석 범위 내 매출 비중',shareB===null?'—':shareB.toFixed(1)+'%',`${c.p}년 ${shareA===null?'—':shareA.toFixed(1)+'%'} · ${c.y}년 ${shareB===null?'—':shareB.toFixed(1)+'%'}`)}</div>`+
  panel('여름·겨울·혼합·미일치 실적',`<small>각 행은 중복되지 않습니다. 합계는 현재 분석 범위의 전체 실적과 일치합니다. 음수·0원 조정 행도 제외하지 않습니다.</small>`+table(['시즌 분류',c.p+'년 매출',c.y+'년 매출','증감액','증감률','전년 수량','당년 수량','당년 매출 비중'],m.groups.map(r=>[SEASON_NAMES[r.key],won(r.a),won(r.b),signed(r.b-r.a),percent(ratio(r.a,r.b)),won(r.qa),won(r.qb),baseRevenueB>0?(r.b/baseRevenueB*100).toFixed(1)+'%':'—'])))+
- panel('선택 시즌 일별 매출 · '+c.label,'<div class="chart"><canvas id="season-daily"></canvas></div>')+
+ seasonComparisonPanels(c,periods)+
  `<div class="grid">${panel('선택 시즌 브랜드별 실적',dim('brand'))}${panel('선택 시즌 쇼핑몰별 실적',dim('mall'))}</div>`+
  panel('선택 시즌 상품별 실적','<small>선택 시즌으로 분류된 판매 행만 비교합니다. 전년에 해당 시즌의 행이 없으면 0원으로 표시되며, 신규 출시·단종을 의미하지 않습니다. 같은 상품이라도 상품명·시즌 키워드가 바뀌면 전체 상품 매출 증감과 다를 수 있습니다.</small>'+table(['상품명','브랜드','채널',c.p+'년 매출',c.y+'년 매출','증감액','증감률','전년→당년 수량','전년 평균단가','당년 평균단가','전년 매칭 키워드','당년 매칭 키워드'],productRows))+
  panel('선택 시즌 키워드별 실적',`<small>한 상품명에 냉감·여름 등 여러 키워드가 있으면 각 키워드에 표시됩니다. 각 연도의 거래액 비중은 해당 키워드 매출 ÷ 전체 침구 거래액입니다. 분모에는 시즌 키워드가 없는 침구도 포함하고, 선택 채널·기간을 적용하며 시즌 선택과 소분류 선택으로 분모를 줄이지 않습니다. 여러 키워드가 겹쳐 비중 합계가 100%를 넘을 수 있으며, 전체 침구 거래액이 0원 이하이면 —로 표시합니다. YoY 증감률은 (당년 매출−전년 매출)÷전년 매출×100이며, 전년 매출이 0원 이하이면 비교 기준 없음으로 표시합니다. 이 표는 서로 중복되므로 행을 합산하지 마세요. 키워드를 누르면 전년·당년 브랜드 TOP5와 판매액 비중을 볼 수 있습니다.</small>`+table(['키워드',c.p+'년 매출',c.p+'년 침구 거래액 대비 비중',c.y+'년 매출',c.y+'년 침구 거래액 대비 비중','증감액','YoY 증감률','전년 수량','당년 수량'],keywords.map(r=>[`<button type="button" class="season-keyword-toggle" data-keyword="${esc(r.keyword)}" aria-expanded="false">${esc(r.keyword)} <span aria-hidden="true">▾</span></button>`,won(r.a),beddingRevenueA>0?(r.a/beddingRevenueA*100).toFixed(1)+'%':'—',won(r.b),beddingRevenueB>0?(r.b/beddingRevenueB*100).toFixed(1)+'%':'—',signed(r.b-r.a),percent(ratio(r.a,r.b)),won(r.qa),won(r.qb)])));
@@ -873,7 +893,7 @@ function season(c){
  });
  $('season-choice').onchange=e=>{seasonSelection=e.target.value;render();};$('season-scope').onchange=e=>{seasonScope=e.target.value;render();};$('season-order').onchange=e=>{seasonOrder=e.target.value;render();};
  $('season-reset-filter').onclick=()=>{const wanted='침구/커튼/카페트';if(!Array.from($('section').options).some(o=>o.value===wanted)){$('error').textContent='선택한 채널에 침구/커튼/카페트 자료가 없습니다.';return;}$('section').value=wanted;updateSubcategories();$('subcategory').value='all';updateDetailcategories();$('detailcategory').value='all';render();};
- const labels=[],va=[],vb=[];for(let t=Date.parse(c.s);t<=Date.parse(c.e);t+=DAY_MS){const dt=new Date(t).toISOString().slice(0,10),pd=shiftDate(c.ps,(t-Date.parse(c.s))/DAY_MS);labels.push(dt.slice(5)+' ↔ '+pd.slice(5));va.push(sum(a.filter(r=>r.date===pd)));vb.push(sum(b.filter(r=>r.date===dt)));}
- chart('season-daily',labels,[{label:String(c.p),data:va},{label:String(c.y),data:vb}],'line');
+ chart('season-monthly',periods.monthly.labels,periods.monthly.sets,'bar');
+ chart('season-weekly',periods.weekly.map(w=>w.s.slice(5)+' ~ '+w.e.slice(5)),[{label:'전주 같은 요일',data:periods.weekly.map(w=>w.previous)},{label:'해당 주',data:periods.weekly.map(w=>w.current)}],'bar');
  setExport(['선택시즌','분석범위','당년시작일','당년종료일','전년시작일','전년종료일','상품명','브랜드','채널','상품코드','전년시즌분류','당년시즌분류','전년매칭키워드','당년매칭키워드','전년매출','당년매출','증감액','전년수량','당년수량','전년평균단가','당년평균단가'],products.map(r=>[seasonSelection==='all'?'전체 시즌상품':SEASON_NAMES[seasonSelection],seasonScope==='bedding'?'침구 소분류만':'침구/커튼/카페트 전체',c.s,c.e,c.ps,c.pe,r.sample.name,r.sample.brand,cname(r.sample.channel),r.sample.pid||r.sample.sid||'',rowGroups(r.rowsA),rowGroups(r.rowsB),hits(r.rowsA),hits(r.rowsB),r.a,r.b,r.diff,r.qa,r.qb,r.qa>0?r.a/r.qa:'',r.qb>0?r.b/r.qb:'']));
 }
