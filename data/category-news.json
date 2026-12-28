@@ -1,12 +1,42 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T10:29:10.934142+09:00",
-  "attemptedAt": "2026-12-27T10:29:10.934142+09:00",
-  "windowStart": "2026-11-28",
-  "windowEnd": "2026-12-27",
+  "updatedAt": "2026-12-28T11:07:12.848909+09:00",
+  "attemptedAt": "2026-12-28T11:07:12.848909+09:00",
+  "windowStart": "2026-11-29",
+  "windowEnd": "2026-12-28",
   "status": "ok",
   "errors": [],
   "articles": [
+    {
+      "title": "N32, 비건 인증 매트리스와 모션베드로 연말 침대 수요 공략… ‘두 낫 슬립’ 프로모션 전개",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBqWXNvckVBTjNIbUlyVHljSEJjSTVVTk1KMG9aSTF0TG5RYVJ2SkZuNEFhYS03X3VQMnRUTkdmdlNyNktDNjdLVHJOakQtOC1pX0h2MThGdGVWNE9RQWk3eWQwQUhMaU5B?oc=5",
+      "source": "더쎈뉴스",
+      "date": "2026-12-27",
+      "keywords": [
+        "침대"
+      ],
+      "topic": "행사·프로모션",
+      "score": 3,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
+    },
+    {
+      "title": "시몬스, 연말 침구 선물 수요 겨냥해 베개·듀벳 등 ‘숙면 선물 아이템’ 추천",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1PZ09NYUx0X1lDTG12cjU0dHN0cGZkd21TT2tmRkVYMU5WbURnZ0xDOHUxbTlKR1lyNlJoRzdKMG9wUUhnS0R0NXNUQktzNUdlSkJ6dnBSSDdYdjJ1cTFnTEpuYjZzZ1BkZmo5Z0dnMlM4QUE?oc=5",
+      "source": "대한경제",
+      "date": "2026-12-25",
+      "keywords": [
+        "시몬스"
+      ],
+      "topic": "수요·트렌드",
+      "score": 3,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "크기·유형별 매출 비중과 판매수량 추이를 확인하세요."
+    },
     {
       "title": "시몬스, 쿠션감 살린 침대 프레임 ‘세딜’ 선봬… 침실 인테리어 수요 공략",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1DMXo5dkVWTkVFVXZWSWhqaXBfanlrZTNZMDY0SVdYTjZTSExGRngwcl9iOW1JR2luN1RySk9vZy14R0FVTUozX1B1SThYQkNKUmdITDg3dEdvX0NMMUVlalh1MFQ0d1hrU0d0dWFUeUk?oc=5",
@@ -274,37 +304,6 @@
       "title": "시몬스 침대, 신제품 프레임 ‘세딜’ 출시…﻿\"볼륨감 있는 쿠션형\"",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBMdmgxcVlLZnhpSGRuZGdFQUtOTkJ5WTNjVHZpOGVKclhrY3lObUQ0cG1Iem5hNmh0VEpzZmswN054ZTRYdTk1cnZsaTRsSmNScDVKWk1ZTzRfN0s2SDdxSmFtOGdNVlE?oc=5",
       "source": "문화저널21",
-      "date": "2026-12-22",
-      "keywords": [
-        "침대",
-        "시몬스"
-      ],
-      "topic": "신상품·출시",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
-    },
-    {
-      "title": "인천침대 서인천가구단지, 새해맞이 침대·매트리스 특별 할인행사",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE50ZUJyR0g2azgyNElseExWRHI0bjVmNUtwZHpIcXFzYWxHZU91LTRHZVBnTzkwZ0gtcWNEM0UxRUlRdmJIZXRVdjBremotM0tOV29lRklB0gFWQVVfeXFMTnRlQnJHSDZrODI0SWx4TFZEcjRuNWY1S3BkekhxcXNhbEdlT3UtNEdlUGdPOTBnSC1xY0QzRTFFSVF2YkhldFV2MGt6ai0zS05Xb2VGSUE?oc=5",
-      "source": "피앤피뉴스",
-      "date": "2026-12-22",
-      "keywords": [
-        "침대"
-      ],
-      "topic": "행사·프로모션",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "행사 기간·채널·대상 상품·혜택 조건을 원문에서 확인하고 행사 전후 매출·수량·평균단가를 비교하세요. 기사일과 행사일은 다를 수 있습니다."
-    },
-    {
-      "title": "홈파티에 즐거움 더하는 '풀무원요거트 요거톡'·시몬스 침대, 신제품 프레임 ‘세딜’ 출시 _ 유통 단신",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB6aGVRTWtRVTg2TF83OGJQZ2gyc0ViU2dPOWVZYnFUY09FUjFzUnRwaUhMSURnMHljN1hILUp4bktoVTNDN0Z2WjFhb2JpWUN6Q0E5bnJTZUFUZTVSU3I1aC1GdlpwQQ?oc=5",
-      "source": "자투리경제",
       "date": "2026-12-22",
       "keywords": [
         "침대",
