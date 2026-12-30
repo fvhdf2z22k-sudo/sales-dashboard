@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T13:12:59.632112+09:00",
-  "attemptedAt": "2026-12-29T13:12:59.632112+09:00",
-  "windowStart": "2026-11-30",
-  "windowEnd": "2026-12-29",
+  "updatedAt": "2026-12-30T11:40:22.834564+09:00",
+  "attemptedAt": "2026-12-30T11:40:22.834564+09:00",
+  "windowStart": "2026-12-01",
+  "windowEnd": "2026-12-30",
   "status": "ok",
   "errors": [],
   "articles": [
@@ -270,6 +270,21 @@
       "insight": "브랜드별 매출·수량 증감과 비교하세요. 회사 전체 실적과 우리 채널 실적의 범위는 다릅니다."
     },
     {
+      "title": "코웨이 침대 헤드보드 변화, 비렉스 신제품 출시",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE03YUJ3R01yZTBtc1k1RkdwQ2lnVWNqZEVZTHRncTJ6dU95VGVqMVozWVI5WkZVb0k4b0RGRTI2QlVvUlRXb0h5VjFWS0MxOHZmcGRpMk1wTFVvT3hXQS14MV9jb25pLXpjUUMzN2dXdGFJQdIBdkFVX3lxTFBVRE40d3VmTDNYVmVhclNub1VQd2pUemg4UVl0cHRsWUtlZGNxUU1JUDZQU1FEbWxBZDhkT1gtMWRSQ0VnUER3UHZxdkw2YkdBMVhwczducWpNckNIalNXbXRpYjczZjc4YlQ4bEdyRFozMTF5V3c?oc=5",
+      "source": "증권경제신문",
+      "date": "2026-12-29",
+      "keywords": [
+        "침대"
+      ],
+      "topic": "신상품·출시",
+      "score": 2,
+      "review": "제목 기준 후보",
+      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
+      "evidence": "본문·핵심 수치 미검증",
+      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
+    },
+    {
       "title": "장수돌침대, 창립 35년 차 맞아 ‘롱제비티’ 매트리스 신제품 2027년 출시",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOTEZFRi1Kb0E3RjIxZm9KZzRLT2Y2TlZKUFlzMWVva29rbGlnZVBkN0hzUFJfWjFwTnByN2RhVW9zZ1A0VjRGN1IydnVHVGNZUU55WFdSa1JoZnVZUDhueG5MNmhvSHBVaTNFcHZJNFJ1dkhaZjZNUlI3NjR2OXpZTTZBZElGb0MyckZvX9IBoAFBVV95cUxOaWJ4T2daNjc3M3Z5OXg2X1J6bzNLdnlwU295TDluTUtaQVBiV2JrRmhUT3ZqQWI2eTYtYWpmVUVpMHR1dmtJSkt6QkF4d3g3TFI3alR0LWFpU0J0QVRQUU5SRE1aOXFPbFpPNjBRRGZoX05Zazd6QjBhcFgtNy0yN1RxN29OdDdfZEpVUGdhRE0xeWw0Zi1UbGVyMEVnWEJB?oc=5",
       "source": "Chosunbiz",
@@ -288,22 +303,6 @@
       "title": "시몬스 침대, 신제품 프레임 ‘세딜’ 출시",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5LQkVEeVc1UGM4ck5HdUhBTlFuS2FGNzhLMnBEcG1yZVNDN0stZ0F0b1dhVWVrR2tqYThhVkZLQ3VrMjJXV1NJLXByNk5JNzB0bndacw?oc=5",
       "source": "이투데이",
-      "date": "2026-12-22",
-      "keywords": [
-        "침대",
-        "시몬스"
-      ],
-      "topic": "신상품·출시",
-      "score": 2,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "출시일·크기·소재·가격대를 원문에서 확인하고 관련 분류의 상품 구성·매출 추이를 살펴보세요. 출시만으로 판매 성과를 판단하지 않습니다."
-    },
-    {
-      "title": "시몬스 침대, 신제품 프레임 ‘세딜’ 출시…﻿\"볼륨감 있는 쿠션형\"",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBMdmgxcVlLZnhpSGRuZGdFQUtOTkJ5WTNjVHZpOGVKclhrY3lObUQ0cG1Iem5hNmh0VEpzZmswN054ZTRYdTk1cnZsaTRsSmNScDVKWk1ZTzRfN0s2SDdxSmFtOGdNVlE?oc=5",
-      "source": "문화저널21",
       "date": "2026-12-22",
       "keywords": [
         "침대",
