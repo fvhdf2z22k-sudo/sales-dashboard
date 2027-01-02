@@ -1,11 +1,16 @@
 {
   "version": 1,
   "updatedAt": "2027-01-01T11:42:53.600672+09:00",
-  "attemptedAt": "2027-01-01T11:42:53.600672+09:00",
-  "windowStart": "2026-12-03",
-  "windowEnd": "2027-01-01",
-  "status": "ok",
-  "errors": [],
+  "attemptedAt": "2027-01-02T11:41:06.224409+09:00",
+  "windowStart": "2026-12-04",
+  "windowEnd": "2027-01-02",
+  "status": "error",
+  "errors": [
+    "침대: HTTPError",
+    "슈퍼싱글: HTTPError",
+    "시몬스: HTTPError",
+    "에이스침대: HTTPError"
+  ],
   "articles": [
     {
       "title": "N32, 비건 인증 매트리스와 모션베드로 연말 침대 수요 공략… ‘두 낫 슬립’ 프로모션 전개",
@@ -165,21 +170,6 @@
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1mUnU5ZWlRYkxvR001d09hTHlFWlBJODFOcnh4NFhKbTZzYm1RVU5oV1JyUFcyRmUxOEZGbVJlMnRMQm1zaFN5bXc3SGhVTExleXRCQ004VEhQT1hzdEhRemFfNmRuWFIycmNFcWxRVjXSAXRBVV95cUxPcWdlVF9ZMXdGYXRVVDk0aUpTMGxQT3Y2Q2ktVmIxN1JjR3ExLVU0cTBpWFRWUlltT3BuZVh4OGs2Znl2ajR5T2dlNGlYVDFqV2dGM2ZyWHRKbTlpYnRFV1MzTWxGb3FJNDdKUFFDdmstcHI3Ug?oc=5",
       "source": "이뉴스투데이",
       "date": "2026-12-04",
-      "keywords": [
-        "시몬스"
-      ],
-      "topic": "매출·실적",
-      "score": 3,
-      "review": "제목 기준 후보",
-      "summary": "Google 뉴스 제목에서 관련 주제를 감지했습니다. 본문과 수치는 원문에서 확인하세요.",
-      "evidence": "본문·핵심 수치 미검증",
-      "insight": "브랜드별 매출·수량 증감과 비교하세요. 회사 전체 실적과 우리 채널 실적의 범위는 다릅니다."
-    },
-    {
-      "title": "시몬스, ‘하이파이브 셰어링’으로 환아 지원…대상 제품 판매량 40% 증가",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9mRWtROHI3VC13NFpfakJhbEtVTGluQng2VG9nd0ZyWXdZbUw4MU9Qc2hmN3JBWkowVGJOdlZneURSbUlyTmQtZE80OC11V1JGVVczNWs5bzdpSURXd0FvZXUtVDl5MkFXa0tv?oc=5",
-      "source": "시사오늘",
-      "date": "2026-12-03",
       "keywords": [
         "시몬스"
       ],
